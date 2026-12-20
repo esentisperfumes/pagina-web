@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Esentis Perfumes</title>
-<meta name="description" content="Perfumes inspirados en fragancias exclusivas. La mejor calidad, concentración y duración.">
+<meta name="claude:search" content="Tienda en línea de una perfumería con catálogo de perfumes inspirados y una sección de perfumes originales. Se puede buscar y filtrar por aroma, ver la ficha de cada perfume, armar un carrito y enviar el pedido por WhatsApp. Diseño en marfil, negro y dorado champaña, estilo catálogo de e-commerce.">
+<meta name="description" content="Perfumes originales de las grandes marcas e inspiraciones en extracto de perfume. Envíos a todo Colombia.">
 <meta name="theme-color" content="#121110">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="Esentis Perfumes">
 <meta property="og:url" content="https://www.esentisperfumes.com/">
 <meta property="og:title" content="Esentis Perfumes">
-<meta property="og:description" content="Perfumes inspirados en fragancias exclusivas. La mejor calidad, concentración y duración.">
+<meta property="og:description" content="Perfumes originales de las grandes marcas e inspiraciones en extracto de perfume. Envíos a todo Colombia.">
 <meta property="og:image" content="https://www.esentisperfumes.com/imagenes/vista-previa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -63,6 +64,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .announce-track{display:flex;width:max-content;animation:marquee 42s linear infinite}
 .announce:hover .announce-track{animation-play-state:paused}
 .announce span{display:inline-flex;align-items:center;gap:32px;padding:9px 0 9px 32px;font-family:var(--f-display);font-size:11px;font-weight:600;letter-spacing:.18em;line-height:1.4;text-transform:uppercase;white-space:nowrap}
+.announce em{font-style:normal}
 .announce span::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent)}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
@@ -138,6 +140,7 @@ h2.t + .grid{margin-top:28px}
 .hero-h em{font-style:italic;color:var(--accent-ink)}
 .hero .lead{max-width:42ch;margin:0;color:var(--muted);font-size:16px;line-height:1.7}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero-cta .btn{padding:0 18px}
 .hero-img{position:relative;min-height:420px}
 .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%);animation:heroIn 1.4s var(--ease) both}
 @keyframes heroIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
@@ -163,6 +166,19 @@ h2.t + .grid{margin-top:28px}
 .cats i{flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid rgba(255,255,255,.28);border-radius:50%;transition:background .3s,color .3s,border-color .3s}
 .cats a:hover i{background:#fff;color:var(--ink);border-color:#fff}
 .cats i .ar{width:20px;height:20px}
+
+/* Dos categorías grandes en Inicio */
+.cats.big{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cats.big a{min-height:320px;padding:clamp(28px,4vw,44px)}
+.cats.big span{font-size:clamp(34px,4vw,50px);line-height:1.04;text-wrap:balance}
+.cats.big em{max-width:38ch;margin-top:14px;color:var(--ink-text);font-size:16px;line-height:1.6}
+.cats.big i{width:54px;height:54px}
+.cats a.alt{background:var(--accent-soft);color:var(--fg)}
+.cats a.alt::before{background:radial-gradient(closest-side,rgba(179,146,104,.45),transparent)}
+.cats a.alt small{color:var(--accent-ink)}
+.cats a.alt em{color:var(--muted)}
+.cats a.alt i{border-color:rgba(22,21,20,.25)}
+.cats a.alt:hover i{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 /* ---------- Familias olfativas ---------- */
 /* Cada familia tiene un tono propio (caramelo, vainilla, frutos rojos, limón, agua, rosa, canela, madera) */
@@ -228,10 +244,17 @@ body.returning .grid .card{animation:none}
 .grid .card:hover .ph img{transform:scale(1.05)}
 .tag{position:absolute;top:12px;padding:5px 10px;border-radius:var(--pill);font-family:var(--f-display);font-size:11px;font-weight:600;letter-spacing:.12em;line-height:1;text-transform:uppercase}
 .tag{right:12px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--fg)}
+.tag.dsc,.tag.off{left:12px;right:auto}
+.tag.dsc{background:var(--ink);color:#fff}
+.tag.off{color:var(--muted)}
+.card.out .ph img,.card.out .ph svg{filter:grayscale(1);opacity:.5}
+.card.out h3,.card.out .price .amt{color:var(--muted)}
+.price s{margin-right:4px;color:var(--muted);font-size:.85em;font-weight:400}
 .info{flex:1;display:flex;flex-direction:column;gap:10px;padding:16px 2px 0}
 .acc-line{margin:0;overflow:hidden;color:var(--accent-ink);font-family:var(--f-display);font-size:11px;font-weight:500;letter-spacing:.12em;line-height:16px;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
 .info h3{margin:0;font-family:var(--f-display);font-size:15px;font-weight:600;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;text-wrap:balance}
 .info h3 a{color:inherit;text-decoration:none}
+.info h3 .br,.detail h2 .br{color:var(--muted);font-weight:500}
 .price{margin:0;font-family:var(--f-display);font-size:15px;font-weight:500;letter-spacing:0;line-height:1.3}
 .price .amt{white-space:nowrap}
 .price .from{margin-right:4px;color:var(--muted);font-size:12px;font-weight:500}
@@ -246,7 +269,21 @@ body.returning .grid .card{animation:none}
 .detail{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4.5vw,64px);overflow:visible;cursor:default;margin-top:4px}
 .detail>.ph{position:sticky;top:76px;align-self:start}
 .detail .info{gap:18px;padding:8px 0 0}
+.detail .btns{margin-top:0}
 .detail h2{margin:0;font-family:var(--f-serif);font-size:clamp(36px,4vw,48px);font-weight:500;letter-spacing:-.01em;line-height:1.02;text-wrap:balance}
+.detail .kind{margin:0;display:flex;align-items:center;gap:12px;color:var(--muted);font-family:var(--f-display);font-size:11px;font-weight:600;letter-spacing:.16em;line-height:1.4;text-transform:uppercase}
+.badge{padding:6px 12px;border-radius:var(--pill);background:var(--accent-soft);color:var(--accent-ink)}
+.badge.dsc{background:var(--ink);color:#fff}
+.badge.off{background:var(--tile);color:var(--muted)}
+.detail .save{margin:-10px 0 0;color:var(--accent-ink);font-size:14px;font-weight:500}
+.sz span s{display:block;margin:0;font-size:12px}
+.sz[aria-checked="true"] span s{color:var(--ink-text)}
+.sz.off{border-style:dashed;background:var(--bg);color:#a8a199;cursor:not-allowed}
+.sz.off b{text-decoration:line-through}
+.sz.off:hover{border-color:var(--line-2)}
+.detail .insp{margin:-8px 0 0;color:var(--muted);font-size:15px;line-height:1.5}
+.note-insp{margin:0;display:flex;align-items:flex-start;gap:10px;padding:14px 16px;background:var(--tile);border-radius:var(--r-sm);color:var(--muted);font-size:14px;line-height:1.55}
+.note-insp svg{flex:none;width:20px;height:20px;margin-top:1px;color:var(--accent-ink)}
 .detail .g{margin:-8px 0 0;color:var(--accent-ink);font-family:var(--f-display);font-size:11px;font-weight:600;letter-spacing:.18em;line-height:1.4;text-transform:uppercase}
 .detail .price{margin:0;font-size:clamp(24px,2.6vw,28px);font-weight:500;line-height:1.2}
 .detail .desc,.detail .occ{margin:0;color:var(--muted);font-size:16px;line-height:1.75}
@@ -273,9 +310,13 @@ body.returning .grid .card{animation:none}
 .notas[open] summary::after{transform:rotate(45deg)}
 .notas .occ{padding:0 0 16px}
 .sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sizes.one{grid-template-columns:minmax(0,180px)}
+.sizes.two{grid-template-columns:repeat(2,minmax(0,180px))}
 .sz{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);color:var(--fg);font:inherit;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .sz b{font-family:var(--f-display);font-size:15px;font-weight:600;letter-spacing:.06em;line-height:1.3;text-transform:uppercase}
-.sz span{color:var(--muted);font-family:var(--f-display);font-size:14px;font-weight:500}
+.sz span{color:var(--muted);font-family:var(--f-display);font-size:16px;font-weight:500}
+.sz small{color:var(--muted);font-family:var(--f-display);font-size:10.5px;font-weight:600;letter-spacing:.14em;line-height:1.3;text-transform:uppercase}
+.sz[aria-checked="true"] small{color:var(--ink-text)}
 .sz:hover{border-color:var(--fg)}
 .sz[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .sz[aria-checked="true"] span{color:var(--accent)}
@@ -301,6 +342,19 @@ body.returning .grid .card{animation:none}
 .chip-sep{flex:none;align-self:center;width:1px;height:24px;margin:0 4px;background:var(--line-2)}
 .count{margin:0;color:var(--muted);font-size:14px}
 .tools + .grid{margin-top:20px}
+
+/* ---------- Pestañas de género dentro de Inspiraciones ---------- */
+.subnav{display:flex;gap:28px;margin-top:20px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{flex:none;margin-bottom:-1px;padding:10px 0;border-bottom:2px solid transparent;color:var(--muted);font-family:var(--f-display);font-size:12px;font-weight:600;letter-spacing:.14em;line-height:1.4;text-transform:uppercase;text-decoration:none;transition:color .2s,border-color .2s}
+.subnav a:hover{color:var(--fg)}
+.subnav a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--accent)}
+
+/* ---------- Perfumes originales (próximamente) ---------- */
+.soon{max-width:560px;margin-top:20px;padding:clamp(24px,4vw,40px);background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.soon-t{margin:0 0 8px;font-family:var(--f-serif);font-size:28px;font-weight:500;line-height:1.2}
+.soon p:not(.soon-t){margin:0;color:var(--muted);font-size:16px;line-height:1.7}
+.soon .btn{width:max-content;max-width:100%;margin-top:24px}
 
 /* ---------- Carrito ---------- */
 #ov{position:fixed;inset:0;z-index:50;background:rgba(18,17,16,.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s}
@@ -449,14 +503,22 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 }
 
 /* ---------- Celular y tablet pequeña ---------- */
-@media (max-width:720px){
+/* ---------- Menú compacto (las etiquetas del menú son largas) ---------- */
+@media (max-width:1180px){
+  #links a{padding:16px 10px;font-size:11.5px;letter-spacing:.1em}
+  #links a:hover,#links a[aria-current="page"]{background-size:calc(100% - 20px) 1px}
+}
+@media (max-width:820px){
   header.top{display:none}
   .nav-logo{display:block;grid-column:2;grid-row:1;padding:14px 0}
   #menuBtn{display:block}
-  #links{display:none;grid-column:1/-1;position:absolute;left:8px;right:auto;top:calc(100% + 6px);min-width:230px;flex-direction:column;gap:0;padding:8px 0;background:var(--ink);border:1px solid var(--ink-line);border-radius:var(--r);box-shadow:0 20px 40px -16px rgba(0,0,0,.6)}
+  #links{display:none;grid-column:1/-1;position:absolute;left:8px;right:auto;top:calc(100% + 6px);min-width:260px;flex-direction:column;gap:0;padding:8px 0;background:var(--ink);border:1px solid var(--ink-line);border-radius:var(--r);box-shadow:0 20px 40px -16px rgba(0,0,0,.6)}
   body.menu #links{display:flex}
-  #links a{padding:15px 24px;font-size:13px;background:none}
+  #links a{padding:15px 24px;font-size:13px;letter-spacing:.14em;background:none}
   #links a[aria-current="page"]{color:#fff;box-shadow:inset 2px 0 0 var(--accent)}
+}
+
+@media (max-width:720px){
   main{padding:0 16px 64px}
   .hero{grid-template-columns:1fr;min-height:0;margin-top:16px}
   .hero-img{order:-1;min-height:0;aspect-ratio:1/1}
@@ -465,6 +527,8 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
   .hero-cta .btn{flex:1 1 100%}
   .cats{grid-template-columns:1fr;gap:10px}
   .cats a{min-height:0;gap:16px;padding:22px}
+  .cats.big{grid-template-columns:1fr}
+  .cats.big a{min-height:240px;gap:28px;padding:26px 22px}
   .steps ol{grid-template-columns:1fr;gap:20px}
   .advice{flex-direction:column;align-items:stretch;gap:22px;margin-top:64px}
   .about,.social{grid-template-columns:1fr;margin-top:64px}
@@ -494,6 +558,7 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
   .acc-line{letter-spacing:.08em}
   .acc-line span:nth-child(n+3){display:none}
   .tag{top:8px;right:8px;padding:4px 8px;letter-spacing:.08em}
+  .tag.dsc,.tag.off{left:8px;right:auto}
   .price .from{font-size:12px}
   .grid .btn{padding:0 8px;letter-spacing:.1em}
   .trust-strip li{flex-direction:column;align-items:flex-start;gap:8px;padding:16px 14px}
@@ -523,12 +588,12 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 </style>
 </head>
 <body>
-<div class="announce" role="region" aria-label="Beneficios"><div class="announce-track"><span>Envío gratis desde $150.000</span><span>Envíos a todo Colombia</span><span>Extracto de perfume al 40 %</span><span>Más de 10 horas de duración</span><span aria-hidden="true">Envío gratis desde $150.000</span><span aria-hidden="true">Envíos a todo Colombia</span><span aria-hidden="true">Extracto de perfume al 40 %</span><span aria-hidden="true">Más de 10 horas de duración</span><span aria-hidden="true">Envío gratis desde $150.000</span><span aria-hidden="true">Envíos a todo Colombia</span><span aria-hidden="true">Extracto de perfume al 40 %</span><span aria-hidden="true">Más de 10 horas de duración</span><span aria-hidden="true">Envío gratis desde $150.000</span><span aria-hidden="true">Envíos a todo Colombia</span><span aria-hidden="true">Extracto de perfume al 40 %</span><span aria-hidden="true">Más de 10 horas de duración</span></div></div>
+<div class="announce" role="region" aria-label="Beneficios"><div class="announce-track"><span>Envío gratis desde <em data-cfg="free">$150.000</em></span><span>Envíos a todo Colombia</span><span>Perfumes originales e inspiraciones</span><span>Inspiraciones en extracto al 40 %</span><span aria-hidden="true">Envío gratis desde <em data-cfg="free">$150.000</em></span><span aria-hidden="true">Envíos a todo Colombia</span><span aria-hidden="true">Perfumes originales e inspiraciones</span><span aria-hidden="true">Inspiraciones en extracto al 40 %</span><span aria-hidden="true">Envío gratis desde <em data-cfg="free">$150.000</em></span><span aria-hidden="true">Envíos a todo Colombia</span><span aria-hidden="true">Perfumes originales e inspiraciones</span><span aria-hidden="true">Inspiraciones en extracto al 40 %</span><span aria-hidden="true">Envío gratis desde <em data-cfg="free">$150.000</em></span><span aria-hidden="true">Envíos a todo Colombia</span><span aria-hidden="true">Perfumes originales e inspiraciones</span><span aria-hidden="true">Inspiraciones en extracto al 40 %</span></div></div>
 <header class="top"><h1 class="logo"><a href="#inicio" class="home-link" aria-label="Esentis Perfumes, ir al inicio"><span class="wordmark"><b>ESENTIS</b><small>PERFUMES</small></span></a></h1></header>
 <nav aria-label="Principal">
 <button id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <a class="nav-logo home-link" href="#inicio" aria-label="Esentis Perfumes, ir al inicio"><span class="wordmark"><b>ESENTIS</b><small>PERFUMES</small></span></a>
-<div id="links"><a href="#inicio">Inicio</a><a href="#hombre">Hombre</a><a href="#mujer">Mujer</a><a href="#unisex">Unisex</a><a href="#todos">Ver todos</a><a href="#contacto">Contacto</a></div>
+<div id="links"><a href="#inicio">Inicio</a><a href="#inspiraciones">Perfumes inspirados</a><a href="#originales">Perfumes originales</a><a href="#contacto">Contacto</a></div>
 <div class="nav-act"><button id="searchBtn" type="button" aria-label="Buscar perfumes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button><button id="cartBtn" type="button" aria-label="Abrir carrito"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="count">0</b></button></div>
 </nav>
 
@@ -537,51 +602,27 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 <div class="hero">
 <div class="hero-txt">
 <h2 class="hero-h">Descubre tu próxima <em>fragancia</em></h2>
-<p class="lead">Perfumes inspirados en fragancias exclusivas, con la mejor calidad, concentración y duración.</p>
-<div class="hero-cta"><a class="btn solid" href="#todos">Explorar perfumes <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<p class="lead">Explora nuestra colección de perfumes inspirados en fragancias exclusivas y perfumes 100 % originales de tus marcas favoritas. Encuentra el aroma perfecto para cada ocasión.</p>
+<div class="hero-cta"><a class="btn solid" href="#inspiraciones">Ver inspiraciones <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn solid" href="#originales">Ver originales <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div>
 <div class="hero-img"><img src="imagenes/perfumes-esentis.jpg" alt="Perfume Esentis Extrait de Parfum 50 ML" width="1122" height="1402" fetchpriority="high"></div>
 </div>
 
-<ul class="trust-strip" aria-label="Por qué elegir Esentis">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v5.5L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 8.5V3"/><path d="M7.5 15h9"/></svg><p><b>Extracto al 40 %</b><span>Mayor concentración</span></p></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b>Más de 10 horas</b><span>De duración en la piel</span></p></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg><p><b>Envío gratis</b><span>Desde $150.000</span></p></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><p><b>Asesoría por WhatsApp</b><span>Te ayudamos a elegir</span></p></li>
-</ul>
-
-<div class="sec-head"><div><p class="eyebrow">Colecciones</p><h2 class="t">Encuentra tu estilo</h2></div></div>
-<div class="cats" role="group" aria-label="Categorías">
-<a href="#hombre"><small>Colección</small><div class="cat-b"><div><span>Hombre</span><em data-count="hombre"></em></div><i><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div></a>
-<a href="#mujer"><small>Colección</small><div class="cat-b"><div><span>Mujer</span><em data-count="mujer"></em></div><i><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div></a>
-<a href="#unisex"><small>Colección</small><div class="cat-b"><div><span>Unisex</span><em data-count="unisex"></em></div><i><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div></a>
+<div class="sec-head"><div><p class="eyebrow">Colecciones</p><h2 class="t">Encuentra tu perfume</h2></div></div>
+<div class="cats big" role="group" aria-label="Categorías">
+<a href="#inspiraciones"><small data-count="inspiraciones"></small><div class="cat-b"><div><span>Perfumes inspirados</span><em>Perfumes inspirados en fragancias exclusivas.</em></div><i><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div></a>
+<a href="#originales"><small data-count="originales"></small><div class="cat-b"><div><span>Perfumes originales</span><em>Perfumes 100 % originales de las mejores marcas.</em></div><i><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div></a>
 </div>
-
-<div class="sec-head"><div><p class="eyebrow">Familias olfativas</p><h2 class="t">Explora por aroma</h2></div><a class="more" href="#todos">Ver todos <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-<div class="fams" id="fams" role="list"></div>
-
 
 <div class="advice">
 <div><p class="eyebrow">Asesoría personalizada</p><h2 class="advice-t">¿No sabes cuál elegir?</h2><p class="advice-d">Cuéntanos qué aromas te gustan y para qué momento lo quieres, y te recomendamos tu fragancia por WhatsApp.</p></div>
 <a id="adviceWa" class="btn light" target="_blank" rel="noopener"><svg class="wi" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Pedir asesoría</span></a>
 </div>
 
-<div class="about">
-<div class="about-txt"><p class="eyebrow">Sobre Esentis</p><h2 class="t">Fragancias inspiradas, con identidad propia</h2>
-<p>Esentis es una perfumería de Cartago, Valle del Cauca. Creamos fragancias inspiradas en grandes referentes de la perfumería, en extracto de perfume, para que lleves el aroma que te gusta con buena fijación y a un precio accesible.</p>
-<p>No vendemos productos originales de las marcas de referencia: cada perfume Esentis es una interpretación propia de esa fragancia.</p>
-<a class="more" href="#faq">Preguntas frecuentes <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-<dl class="facts-b">
-<div><dt>40 %</dt><dd>Concentración de extracto de perfume</dd></div>
-<div><dt id="factN"></dt><dd>Fragancias en catálogo</dd></div>
-<div><dt>3</dt><dd>Presentaciones: 30, 50 y 100 ml</dd></div>
-</dl>
-</div>
-
 <div class="steps">
 <p class="eyebrow">Así de fácil</p><h2 class="t">Cómo comprar</h2>
 <ol>
-<li><span>01</span><b>Elige tu fragancia</b><p>Explora por colección, acorde o momento del día y descubre cómo huele cada perfume.</p></li>
+<li><span>01</span><b>Elige tu fragancia</b><p>Explora nuestras inspiraciones o los perfumes originales, y descubre cómo huele cada uno.</p></li>
 <li><span>02</span><b>Arma tu pedido</b><p>Selecciona tamaño y cantidad, y agrégalo al carrito o compra directamente.</p></li>
 <li><span>03</span><b>Confirma por WhatsApp</b><p>Te confirmamos disponibilidad, costo de envío y medio de pago antes de cerrar la compra.</p></li>
 </ol>
@@ -596,28 +637,26 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 </div>
 </section>
 
-<section data-view="hombre" hidden><button class="back" type="button"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button><h2 class="t">Perfumes para hombre</h2><div class="grid" id="g-hombre"></div></section>
-<section data-view="mujer" hidden><button class="back" type="button"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button><h2 class="t">Perfumes para mujer</h2><div class="grid" id="g-mujer"></div></section>
-<section data-view="todos" hidden><button class="back" type="button"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button><h2 class="t">Todos los perfumes</h2><div class="grid" id="g-todos"></div></section>
-<section data-view="unisex" hidden><button class="back" type="button"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button><h2 class="t">Perfumes unisex</h2><div class="grid" id="g-unisex"></div></section>
+<section data-view="inspiraciones" hidden><button class="back" type="button"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button><h2 class="t">Perfumes inspirados</h2><p class="sub">Fragancias inspiradas en grandes referentes de la perfumería, en extracto de perfume al 40 %.</p><div class="grid" id="g-inspiraciones"></div></section>
+<section data-view="originales" hidden><button class="back" type="button"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button><h2 class="t">Perfumes originales</h2><p class="sub">Perfumes 100 % originales de las mejores marcas.</p><div class="grid" id="g-originales"></div><div class="soon" id="soon"><p class="soon-t">Muy pronto</p><p>Estamos preparando nuestra selección de perfumes originales. Mientras tanto, escríbenos y te contamos qué referencias tenemos disponibles.</p><a id="oWa" class="btn solid" target="_blank" rel="noopener"><svg class="wi" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Consultar por WhatsApp</span></a></div></section>
 
 <section class="pg" data-view="faq" hidden><button class="back" type="button"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button><h2 class="t">Preguntas frecuentes</h2>
 <div class="faq">
-<details><summary>¿Los perfumes Esentis son originales de las marcas?</summary><p>No. Nuestros perfumes son fragancias inspiradas en grandes referentes de la perfumería. Esentis no tiene relación con esas marcas ni vende sus productos originales.</p></details>
-<details><summary>¿Qué concentración tienen y cuánto duran?</summary><p>Todos nuestros perfumes son extracto de perfume, con una concentración del 40 %. Tienen una duración de más de 10 horas, que puede variar según el tipo de piel y las notas de cada fragancia.</p></details>
-<details><summary>¿Qué tamaños y precios manejan?</summary><p>Tenemos tres presentaciones: 30 ml por $21.000, 50 ml por $28.000 y 100 ml por $42.000.</p></details>
+<details><summary>¿Los perfumes Esentis son originales?</summary><p>Manejamos dos líneas, cada una en su propia sección. Los <a href="#originales">perfumes originales</a> son productos de las marcas que los fabrican. Los <a href="#inspiraciones">perfumes inspirados</a> son fragancias propias de Esentis inspiradas en grandes referentes de la perfumería: no son productos originales de esas marcas ni tienen relación con ellas.</p></details>
+<details><summary>¿Qué concentración tienen y cuánto duran?</summary><p>Nuestras inspiraciones son extracto de perfume, con una concentración del 40 %, y duran más de 10 horas, aunque puede variar según el tipo de piel y las notas de cada fragancia. Los perfumes originales tienen la concentración y la duración propias de cada marca y referencia.</p></details>
+<details><summary>¿Qué tamaños y precios manejan?</summary><p>Las inspiraciones vienen en tres presentaciones: 30 ml por <span data-cfg="p30">$21.000</span>, 50 ml por <span data-cfg="p50">$28.000</span> y 100 ml por <span data-cfg="p100">$42.000</span>. Los perfumes originales tienen un precio según la referencia y el tamaño; puedes consultarlo en su sección o por WhatsApp.</p></details>
 <details><summary>¿Cómo hago un pedido?</summary><p>Elige tu perfume, el tamaño y la cantidad, y agrégalo al carrito o pulsa «Comprar por WhatsApp». Se abrirá un chat con tu pedido. Allí confirmamos la disponibilidad, el costo de envío y el medio de pago antes de cerrar la compra.</p></details>
-<details><summary>¿Hacen envíos? ¿Cuánto cuestan y cuánto tardan?</summary><p>Enviamos a todo Colombia. El envío cuesta $18.000 y es gratis en compras desde $150.000. En Cartago puedes recibir tu pedido a domicilio o recogerlo sin costo. Preparamos los pedidos en 1 a 3 días hábiles; el tiempo de entrega depende de tu ciudad y te lo confirmamos antes de la compra.</p></details>
+<details><summary>¿Hacen envíos? ¿Cuánto cuestan y cuánto tardan?</summary><p>Enviamos a todo Colombia. El envío cuesta <span data-cfg="ship">$18.000</span> y es gratis en compras desde <span data-cfg="free">$150.000</span>. En Cartago puedes recibir tu pedido a domicilio o recogerlo sin costo. Preparamos los pedidos en 1 a 3 días hábiles; el tiempo de entrega depende de tu ciudad y te lo confirmamos antes de la compra.</p></details>
 <details><summary>¿Qué medios de pago aceptan?</summary><p>Te indicamos los medios de pago disponibles por WhatsApp al confirmar tu pedido. La página no procesa pagos ni pide datos de tarjetas. Antes de pagar, verifica que los datos te lleguen desde nuestro WhatsApp oficial.</p></details>
 <details><summary>¿Puedo devolver o cambiar mi perfume?</summary><p>Si recibes un producto dañado, incompleto o diferente al que pediste, escríbenos y lo solucionamos según la garantía legal. También puedes ejercer el derecho de retracto dentro de los 5 días hábiles siguientes a la entrega, cuando aplique. Encuentra los detalles en nuestra <a href="#reembolso">Política de reembolsos</a>.</p></details>
 <details><summary>¿Cómo conservo mejor mi perfume?</summary><p>Guárdalo en un lugar fresco, lejos del sol directo y de fuentes de calor, y mantén el frasco bien cerrado. Así conserva su aroma por más tiempo.</p></details>
 <p class="faq-more">¿Tienes otra pregunta? <a id="faqWa" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
 </div></section>
 <section class="pg" data-view="privacidad" hidden><button class="back" type="button"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button><h2 class="t">Política de privacidad y tratamiento de datos personales</h2><div class="legal">
-<p class="meta"><strong>Esentis Perfumes</strong><br>Última actualización: 25 de octubre de 2026</p>
+<p class="meta"><strong>Esentis Perfumes</strong><br>Última actualización: 11 de diciembre de 2026</p>
 
 <h3>1. Responsable del tratamiento</h3>
-<p>Esentis Perfumes es una marca dedicada a la comercialización de perfumes inspirados en fragancias reconocidas.</p>
+<p>Esentis Perfumes es una marca dedicada a la comercialización de perfumes originales y de perfumes inspirados en fragancias reconocidas.</p>
 <ul>
 <li><strong>Responsable:</strong> Esentis Perfumes</li>
 <li><strong>País:</strong> Colombia</li>
@@ -710,7 +749,7 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 <p class="sign"><strong>Esentis Perfumes</strong><br><a href="https://www.esentisperfumes.com" target="_blank" rel="noopener">https://www.esentisperfumes.com</a><br>Correo de contacto: <a href="mailto:esentisperfumeria@gmail.com">esentisperfumeria@gmail.com</a><br>WhatsApp: <a href="https://wa.me/573237578645" target="_blank" rel="noopener">+57 323 757 8645</a></p>
 </div></section>
 <section class="pg" data-view="terminos" hidden><button class="back" type="button"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button><h2 class="t">Términos y condiciones del servicio</h2><div class="legal">
-<p class="meta"><strong>Esentis Perfumes</strong><br>Última actualización: 25 de octubre de 2026</p>
+<p class="meta"><strong>Esentis Perfumes</strong><br>Última actualización: 11 de diciembre de 2026</p>
 <h3>1. Información general</h3>
 <p>Bienvenido a Esentis Perfumes. Estos términos y condiciones regulan el acceso y uso de nuestro sitio web, <a href="https://www.esentisperfumes.com" target="_blank" rel="noopener">https://www.esentisperfumes.com</a>, y establecen las condiciones generales aplicables a la consulta de nuestro catálogo y a las compras gestionadas a través de nuestros canales comerciales.</p>
 <p>Para efectos de estos términos:</p>
@@ -722,15 +761,18 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 <p>El sitio web funciona como una vitrina digital. No dispone de un sistema propio de registro de usuarios ni procesa pagos directamente.</p>
 <p>Para realizar una compra, el cliente puede comunicarse con Esentis a través de WhatsApp, donde se confirmarán la disponibilidad del producto, el precio, los medios de pago, los costos de envío y las condiciones de entrega.</p>
 <h3>3. Productos y características</h3>
-<p>Esentis comercializa perfumes inspirados en fragancias reconocidas, en diferentes presentaciones y tamaños.</p>
+<p>Esentis comercializa dos líneas de productos, en diferentes presentaciones y tamaños:</p>
+<ul><li><strong>Perfumes originales:</strong> productos de las marcas que los fabrican.</li><li><strong>Perfumes inspirados:</strong> fragancias propias de Esentis inspiradas en perfumes reconocidos.</li></ul>
+<p>Cada producto se publica en la sección de la línea a la que pertenece.</p>
 <p>Las descripciones, fotografías, nombres de referencia y demás elementos visuales del catálogo tienen como finalidad ayudar al cliente a conocer los productos ofrecidos.</p>
 <p>Nos esforzamos por mantener la información actualizada y representar los productos con la mayor fidelidad posible. Sin embargo, pueden existir diferencias visuales menores en la representación digital debido a las características de las pantallas o a la iluminación de las fotografías.</p>
 <p>Las características esenciales, la presentación, la cantidad y demás información relevante del producto adquirido serán las informadas al cliente antes de confirmar la compra.</p>
-<p>Los perfumes inspirados comercializados por Esentis no deben confundirse con los productos originales de las marcas que sirven como referencia olfativa. Cualquier marca o nombre de referencia se utiliza para identificar la fragancia que inspira el producto, sin que ello implique necesariamente afiliación, patrocinio o fabricación por parte de dichas marcas.</p>
+<p>Los perfumes inspirados comercializados por Esentis no deben confundirse con los productos originales de las marcas que sirven como referencia olfativa. Cualquier marca o nombre de referencia se utiliza para identificar la fragancia que inspira el producto, sin que ello implique afiliación, patrocinio o fabricación por parte de dichas marcas.</p>
 <h3>4. Precios y disponibilidad</h3>
 <p>Los precios publicados en el catálogo se expresan en pesos colombianos (COP).</p>
-<p>Como referencia, las presentaciones de Esentis pueden incluir:</p>
-<ul><li>30 ml: $21.000 COP.</li><li>50 ml: $28.000 COP.</li><li>100 ml: $42.000 COP.</li></ul>
+<p>Como referencia, las presentaciones de los perfumes inspirados de Esentis pueden incluir:</p>
+<ul><li>30 ml: <span data-cfg="p30">$21.000</span> COP.</li><li>50 ml: <span data-cfg="p50">$28.000</span> COP.</li><li>100 ml: <span data-cfg="p100">$42.000</span> COP.</li></ul>
+<p>Los perfumes originales tienen un precio según la referencia y la presentación, que se informa en el catálogo o por WhatsApp.</p>
 <p>Los precios definitivos serán los informados para el producto seleccionado y deberán incluir los impuestos y costos que legalmente correspondan. Los gastos de envío u otros cargos adicionales, cuando existan, se informarán de manera clara antes de confirmar la compra.</p>
 <p>La disponibilidad puede variar según las existencias. Por ello, se confirmará por WhatsApp antes de aceptar el pedido.</p>
 <p>Cualquier modificación de precios o promociones se aplicará de acuerdo con las condiciones y la vigencia informadas al cliente, respetando los derechos que le correspondan respecto de ofertas ya aceptadas.</p>
@@ -909,7 +951,7 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 <div class="cols">
 <div><div class="flogo"><a href="#inicio" class="home-link" aria-label="Esentis Perfumes, ir al inicio"><span class="wordmark"><b>ESENTIS</b><small>PERFUMES</small></span></a></div><p>Perfumes de alta calidad para que tu aroma hable por ti y permanezca en la memoria.</p>
 <div class="soc"><a class="ig" href="https://www.instagram.com/esentisperfumes" target="_blank" rel="noopener" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a class="ig" id="sTt" target="_blank" rel="noopener" aria-label="TikTok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.5 2 4.3 5 4.5"/></svg></a></div></div>
-<div><h4>Explora</h4><a href="#inicio">Inicio</a><a href="#hombre">Hombre</a><a href="#mujer">Mujer</a><a href="#unisex">Unisex</a><a href="#todos">Ver todos</a><a href="#contacto">Contacto</a></div>
+<div><h4>Explora</h4><a href="#inicio">Inicio</a><a href="#inspiraciones">Perfumes inspirados</a><a href="#originales">Perfumes originales</a><a href="#contacto">Contacto</a></div>
 <div><h4>Estamos para ayudarte</h4><p>¿Dudas sobre un aroma o tu pedido? Escríbenos y te acompañamos.</p><a id="fWa" class="fbtn" target="_blank" rel="noopener">Escríbenos <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 <div><h4>Información</h4><a href="#faq">Preguntas frecuentes</a><a href="#envio">Política de envío</a><a href="#reembolso">Política de reembolso</a><a href="#privacidad">Política de privacidad</a><a href="#terminos">Términos del servicio</a></div>
 </div>
@@ -934,8 +976,14 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 
 <script>
 /* ===== Configuración: edita estos datos ===== */
-const FREE_SHIPPING = 150000;          // compras iguales o superiores tienen envío gratis
-const SHIPPING_COST = 18000;            // costo de envío si no alcanza el mínimo
+let FREE_SHIPPING = 150000;          // compras iguales o superiores tienen envío gratis
+let SHIPPING_COST = 18000;             // costo de envío si no alcanza el mínimo
+/* Hoja de Google Sheets publicada como CSV (pestañas Perfumes y Configuracion).
+   La página se arma con el catálogo de abajo y luego se actualiza con la hoja. */
+const SHEET_URLS = [
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vQOxzZbK6C8kQCnJKRGWpLx94L5cvgdY4H-z0mhNuqHM_mOd0CqSoBwnYKdwi-qeD43h4tWa17X3Wtm/pub?gid=852383822&single=true&output=csv",
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vQOxzZbK6C8kQCnJKRGWpLx94L5cvgdY4H-z0mhNuqHM_mOd0CqSoBwnYKdwi-qeD43h4tWa17X3Wtm/pub?gid=1143838283&single=true&output=csv"
+];
 const WA_NUMBER = "573237578645";            // WhatsApp con indicativo de país, sin + ni espacios
 const TIKTOK = "https://www.tiktok.com/@esentisperfumes?_r=1&_t=ZS-9Ag2znhwWAf";
 const LOCATION = "Cartago, Valle del Cauca, Colombia";
@@ -1017,6 +1065,32 @@ const PRODUCTS = [
  {"id": 73, "name": "Yara", "gender": "Mujer", "img": "imagenes/yara.jpg", "desc": "Dulce, avainillado, atalcado, tropical, almizclado.", "huele": "Notas de salida: orquídea, heliotropo, naranja tangerina. Notas de corazón: gourmand, frutas tropicales. Notas de fondo: vainilla, almizcle, sándalo.", "momento": "Día", "clima": "Cualquier clima"},
 ];
 
+/* ===== Perfumes originales =====
+   brand = marca · sizes = {ml: precio} (cada perfume tiene sus propios tamaños y precios)
+   descripcion = texto de la ficha · img = foto en la carpeta imagenes/ */
+const ORIGINALES = [
+ {"id": 1001, "name": "Asad Bourbon", "brand": "Lattafa", "gender": "Hombre", "img": "imagenes/asadbourbonoriginal.jpg", "sizes": {100: 210000}, "descripcion": "", "momento": "Noche", "clima": "Fresco"},
+ {"id": 1002, "name": "Odyssey Mandarin Sky", "brand": "Armaf", "gender": "Hombre", "img": "imagenes/mandarinskyoriginal.jpg", "sizes": {100: 210000}, "descripcion": "", "momento": "Día y noche", "clima": "Fresco"},
+ {"id": 1003, "name": "Yum Yum", "brand": "Armaf", "gender": "Mujer", "img": "imagenes/yumyumoriginal.jpg", "sizes": {100: 220000}, "descripcion": "", "momento": "Día", "clima": "Cualquier clima"},
+];
+ORIGINALES.forEach(p => p.orig = true);
+const CATS = {inspiraciones: PRODUCTS, originales: ORIGINALES};
+const findP = id => PRODUCTS.find(x => x.id == id) || ORIGINALES.find(x => x.id == id);
+const pricesOf = p => (p && p.sizes) || PRICES;
+/* Nombre de cada tamaño: inspirados = Pequeño/Mediano/Grande · originales = Decant (5 y 10 ml) / Frasco */
+const SIZE_LBL = {30: "Pequeño", 50: "Mediano", 100: "Grande"};
+const sizeLbl = (p, ml) => p && p.orig ? (+ml <= 10 ? "Decant" : "Frasco") : (SIZE_LBL[ml] || "");
+const isOrig = id => { const p = findP(id); return !!(p && p.orig); };
+/* ===== Descuentos y agotados =====
+   descuento: porcentaje (ej. 15) · agotado: true (todo el perfume) o lista de tamaños (ej. ["5"]) */
+const discOf = p => +(p && p.descuento) || 0;
+const finalPrice = (p, ml) => { const b = pricesOf(p)[ml], d = discOf(p); return d ? Math.round(b * (1 - d / 100) / 100) * 100 : b; };
+const sizeOut = (p, ml) => !!p && (p.agotado === true || (Array.isArray(p.agotado) && p.agotado.map(String).includes(String(ml))));
+const allOut = p => Object.keys(pricesOf(p)).every(ml => sizeOut(p, ml));
+const priceHTML = (p, ml, q) => { q = q || 1; const b = pricesOf(p)[ml] * q, f = finalPrice(p, ml) * q; return f < b ? '<s>'+money(b)+'</s> <span class="amt">'+money(f)+'</span>' : '<span class="amt">'+money(b)+'</span>'; };
+const askWa = p => wa("Hola, quisiera saber cuándo vuelve a estar disponible el perfume " + p.name + (p.orig ? " de " + p.brand : "") + ".");
+const kindTxt = (id, ml) => { const p = findP(id); return p && p.orig ? "Original · " + p.brand + (ml ? " · " + sizeLbl(p, ml) : "") : "Inspirado"; };
+
 const $ = s => document.querySelector(s);
 const money = n => "$" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 const wa = txt => "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(txt);
@@ -1030,22 +1104,101 @@ try {
   const t = +localStorage.getItem("esentis-cart-t") || 0;
   if (cart.length && t && Date.now() - t > CART_DAYS * 864e5){ cart = []; localStorage.removeItem("esentis-cart"); localStorage.removeItem("esentis-sent"); }
 } catch (e) {}
+/* ===== Catálogo desde Google Sheets ===== */
+function parseCSV(t){
+  const rows = []; let row = [], f = "", q = false;
+  t = t.replace(/^\uFEFF/, "");
+  for (let i = 0; i < t.length; i++){
+    const c = t[i];
+    if (q){ if (c === '"'){ if (t[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ","){ row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r"){ if (c === "\r" && t[i+1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if (f !== "" || row.length){ row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(v => v.trim() !== ""));
+}
+const key = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+function tableOf(text){
+  const rows = parseCSV(text); if (!rows.length) return [];
+  const h = rows[0].map(key);
+  return rows.slice(1).map(r => { const o = {}; h.forEach((k, i) => o[k] = (r[i] || "").trim()); return o; });
+}
+const num = v => +(String(v || "").replace(/[^\d]/g, "")) || 0;
+const cap1 = t => t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : t;
+function rowToProduct(o, i){
+  const name = o.nombre; if (!name) return null;
+  const orig = key(o.tipo).startsWith("orig");
+  const p = {id: num(o.id) || 9000 + i, name: name, gender: cap1(o.genero) || "Unisex", img: o.foto ? (/^https?:|\//.test(o.foto) ? o.foto : "imagenes/" + o.foto) : "",
+    desc: o.acordes ? o.acordes.replace(/\.\s*$/, "") + "." : "", descripcion: o.descripcion || "",
+    momento: {"dia": "Día", "noche": "Noche"}[key(o.momento)] || "Día y noche",
+    clima: {"calido": "Cálido", "fresco": "Fresco"}[key(o.clima)] || "Cualquier clima"};
+  const d = Math.min(90, parseFloat(String(o.descuento || "").replace(",", ".").replace(/[^\d.]/g, "")) || 0); if (d > 0) p.descuento = d;
+  const ag = key(o.agotado);
+  if (["si", "x", "agotado", "true", "1", "todo", "todos"].includes(ag)) p.agotado = true;
+  else if (ag && ag !== "no") p.agotado = ag.match(/\d+/g) || [];
+  if (orig){
+    p.orig = true; p.brand = o.marca || "";
+    const sz = {}; String(o.precios || "").split(/[;|\n]/).forEach(part => { const m = part.match(/(\d+)\s*m?l?\s*[:=]\s*(.+)/i); if (m && num(m[2])) sz[+m[1]] = num(m[2]); });
+    if (!Object.keys(sz).length) return null; p.sizes = sz;
+  }
+  return p;
+}
+function applyCatalog(texts){
+  let prods = null, conf = null;
+  texts.forEach(t => { const tb = tableOf(t); if (!tb.length) return; const ks = Object.keys(tb[0]);
+    if (ks.includes("clave") && ks.includes("valor")) conf = tb; else if (ks.includes("nombre")) prods = tb; });
+  if (!prods) return false;
+  const list = prods.map(rowToProduct).filter(Boolean);
+  if (!list.length) return false;
+  PRODUCTS.length = 0; ORIGINALES.length = 0;
+  list.forEach(p => (p.orig ? ORIGINALES : PRODUCTS).push(p));
+  if (conf){
+    const c = {}; conf.forEach(o => c[key(o.clave)] = num(o.valor));
+    const ps = {}; Object.keys(c).forEach(k => { const m = k.match(/^precio_(\d+)$/); if (m && c[k]) ps[+m[1]] = c[k]; });
+    if (Object.keys(ps).length){ Object.keys(PRICES).forEach(k => delete PRICES[k]); Object.assign(PRICES, ps); }
+    if (c.costo_envio) SHIPPING_COST = c.costo_envio;
+    if (c.envio_gratis_desde) FREE_SHIPPING = c.envio_gratis_desde;
+  }
+  return true;
+}
+/* Última versión de la hoja guardada en el navegador: la página abre con ella sin esperar */
+let sheetCache = null;
+try { sheetCache = JSON.parse(localStorage.getItem("esentis-catalog") || "null"); } catch (e) {}
+if (sheetCache && Array.isArray(sheetCache)) applyCatalog(sheetCache);
+function fillCfg(){
+  const m = {free: FREE_SHIPPING, ship: SHIPPING_COST, p30: PRICES[30], p50: PRICES[50], p100: PRICES[100]};
+  document.querySelectorAll("[data-cfg]").forEach(e => { const v = m[e.dataset.cfg]; if (v) e.textContent = money(v); });
+}
+
 /* Si cambian los precios, los carritos guardados toman el precio actual */
-cart = cart.filter(i => PRICES[i.size]).map(i => Object.assign({}, i, {price: PRICES[i.size]}));
+function syncCart(){
+  const before = cart.length;
+  cart = cart.filter(i => findP(i.id) && pricesOf(findP(i.id))[i.size] && !sizeOut(findP(i.id), i.size)).map(i => Object.assign({}, i, {name: findP(i.id).name, img: findP(i.id).img, price: finalPrice(findP(i.id), i.size)}));
+  return cart.length < before;
+}
+const cartLostOut = syncCart();
 const save = () => { try { localStorage.setItem("esentis-cart", JSON.stringify(cart)); localStorage.setItem("esentis-cart-t", String(Date.now())); } catch (e) {} };
 
 function card(p){
   const pic = p.img ? '<img src="'+p.img+'" alt="'+p.name+'" loading="lazy" onerror="this.outerHTML=BOTTLE">' : BOTTLE;
-  const min = Math.min.apply(null, Object.values(PRICES));
-  const acc = (p.desc || "").replace(/\.\s*$/, "").split(",").map(t => t.trim()).filter(Boolean).slice(0, 3).map(t => '<span>'+t+'</span>').join("");
-  return '<article class="card" data-id="'+p.id+'"><div class="ph">'+pic+'<span class="tag">'+p.gender+'</span></div><div class="info"><div class="np">'+(acc ? '<p class="acc-line">'+acc+'</p>' : '')+'<h3><a href="#producto-'+p.id+'">'+p.name+'</a></h3><p class="price"><span class="from">Desde</span> <span class="amt">'+money(min)+'</span></p></div><div class="btns"><a class="btn ghost" href="#producto-'+p.id+'" aria-label="Ver '+p.name+'">Ver perfume '+ARROW+'</a></div></div></article>';
+  const sizes = Object.keys(pricesOf(p)), avail = sizes.filter(ml => !sizeOut(p, ml)), out = !avail.length;
+  const minMl = (avail.length ? avail : sizes).reduce((a, b) => pricesOf(p)[b] < pricesOf(p)[a] ? b : a);
+  const d = discOf(p), flag = out ? '<span class="tag off">Agotado</span>' : d ? '<span class="tag dsc">-'+d+' %</span>' : '';
+  /* Línea superior de la tarjeta: tipo de perfume */
+  const acc = '<span>'+(p.orig ? 'Perfume original' : 'Perfume inspirado')+'</span>';
+  return '<article class="card'+(out ? ' out' : '')+'" data-id="'+p.id+'"><div class="ph">'+pic+flag+'<span class="tag">'+p.gender+'</span></div><div class="info"><div class="np">'+(acc ? '<p class="acc-line">'+acc+'</p>' : '')+'<h3><a href="#producto-'+p.id+'">'+p.name+(p.orig ? '<span class="br"> – '+p.brand+'</span>' : '')+'</a></h3><p class="price">'+(sizes.length > 1 ? '<span class="from">Desde</span> ' : '')+(out ? '<span class="amt">'+money(pricesOf(p)[minMl])+'</span>' : priceHTML(p, minMl))+'</p></div><div class="btns">'+(out ? '<a class="btn ghost" href="'+askWa(p)+'" target="_blank" rel="noopener">Consultar disponibilidad</a>' : '<a class="btn ghost" href="#producto-'+p.id+'" aria-label="Ver '+p.name+'">Ver perfume '+ARROW+'</a>')+'</div></div></article>';
 }
 function qtyOf(el){ const o = el.querySelector(".qty output"); return o ? +o.textContent : 1; }
-const sizeOf = el => el.querySelector('.sz[aria-checked="true"]').dataset.size;
+const sizeOf = el => { const b = el.querySelector('.sz[aria-checked="true"]'); return b ? b.dataset.size : ""; };
 function refresh(el){
   if (!el.querySelector(".sz")) return;
-  const p = PRODUCTS.find(x => x.id == el.dataset.id), size = sizeOf(el), q = qtyOf(el), unit = PRICES[size], total = unit * q;
-  el.querySelector(".price").textContent = money(total);
+  const p = findP(el.dataset.id);
+  if (allOut(p)){ el.querySelector(".price").style.color = "var(--muted)"; el.querySelector(".price").innerHTML = '<span class="amt">'+money(Math.min.apply(null, Object.values(pricesOf(p))))+'</span>'; return; }
+  const size = sizeOf(el), q = qtyOf(el), save = (pricesOf(p)[size] - finalPrice(p, size)) * q;
+  el.querySelector(".price").innerHTML = priceHTML(p, size, q);
+  const sv = el.querySelector(".save"); if (sv){ sv.hidden = !save; sv.textContent = "Ahorras " + money(save); }
   el.querySelector(".qty [data-q='-1']").disabled = q <= 1;
 }
 function fill(id, list, emptyMsg){
@@ -1098,9 +1251,9 @@ const SECS = {
   hombre: p => p.gender === "Hombre" || p.gender === "Unisex",
   mujer: p => p.gender === "Mujer" || p.gender === "Unisex",
   unisex: p => p.gender === "Unisex",
-  todos: () => true
+  inspiraciones: () => true
 };
-/* Familias olfativas en Inicio: cada tarjeta abre «Ver todos» ya filtrado */
+/* Familias olfativas en Inicio: cada tarjeta abre «Inspiraciones» ya filtrado */
 const FAM_INFO = {
   "Dulce": ["Caramelo, praliné y notas golosas", "#f2dcc0", "#b07a45"],
   "Avainillado": ["Vainilla cálida y envolvente", "#f7ecd6", "#d2ad74"],
@@ -1112,42 +1265,48 @@ const FAM_INFO = {
   "Amaderado": ["Maderas, oud y cuero", "#d8c4ad", "#6b4f3a"]
 };
 let pendingFam = "";
-$("#fams").innerHTML = FAMS.map(f => {
+if ($("#fams")) $("#fams").innerHTML = FAMS.map(f => {
   const n = PRODUCTS.filter(p => famsOf(p).includes(f[0])).length, i = FAM_INFO[f[0]];
   if (!n || !i) return "";
-  return '<a class="fam" role="listitem" href="#todos" data-fam="'+f[0]+'" style="--c1:'+i[1]+';--c2:'+i[2]+'"><span class="fam-dot" aria-hidden="true"></span><span><b>'+f[0]+'</b><small>'+i[0]+'</small><em>'+n+(n === 1 ? ' perfume' : ' perfumes')+'</em></span>'+ARROW+'</a>';
+  return '<a class="fam" role="listitem" href="#inspiraciones" data-fam="'+f[0]+'" style="--c1:'+i[1]+';--c2:'+i[2]+'"><span class="fam-dot" aria-hidden="true"></span><span><b>'+f[0]+'</b><small>'+i[0]+'</small><em>'+n+(n === 1 ? ' perfume' : ' perfumes')+'</em></span>'+ARROW+'</a>';
 }).join("");
-$("#fams").addEventListener("click", e => { const a = e.target.closest(".fam"); if (a) pendingFam = a.dataset.fam; });
-$("#factN").textContent = PRODUCTS.length;
+if ($("#fams")) $("#fams").addEventListener("click", e => { const a = e.target.closest(".fam"); if (a) pendingFam = a.dataset.fam; });
+if ($("#factN")) $("#factN").textContent = PRODUCTS.length;
 
 /* Cantidad de perfumes en cada colección (tarjetas de Inicio) */
-document.querySelectorAll("[data-count]").forEach(e => {
-  const n = PRODUCTS.filter(SECS[e.dataset.count]).length;
-  e.textContent = n + (n === 1 ? " perfume" : " perfumes");
-});
+function updateCounts(){
+  document.querySelectorAll("[data-count]").forEach(e => {
+    const n = (CATS[e.dataset.count] || PRODUCTS.filter(SECS[e.dataset.count])).length;
+    e.textContent = n + (n === 1 ? " perfume" : " perfumes");
+  });
+}
+updateCounts();
 const catState = {};
 const SEARCH_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
 function renderCatalog(sec){
   const st = catState[sec], q = norm(st.q).trim();
-  const list = PRODUCTS.filter(SECS[sec])
-    .filter(p => !st.f || tagsOf(p).includes(st.f))
-    .filter(p => !q || norm(p.name + " " + p.desc + " " + p.huele).includes(q))
-    .sort(byName);
-  fill("#g-" + sec, list, "No encontramos perfumes con esa búsqueda. Prueba con otro nombre o acorde.");
+  const all = CATS[sec], empty = !all.length;
+  const list = all
+    .filter(p => !st.f || SECS[st.f.toLowerCase()](p))
+    .filter(p => !q || norm([p.name, p.brand, p.desc, p.huele].join(" ")).includes(q))
+    .sort((a, b) => allOut(a) - allOut(b) || byName(a, b));
   const tools = document.querySelector('.tools[data-sec="' + sec + '"]');
-  tools.querySelector(".count").textContent = list.length + (list.length === 1 ? " perfume" : " perfumes");
+  /* Sin productos cargados (originales por ahora): se muestra el aviso «Muy pronto» */
+  if (sec === "originales") $("#soon").hidden = !empty;
+  if (empty){ $("#g-" + sec).innerHTML = ""; tools.querySelector(".count").textContent = ""; }
+  else {
+    fill("#g-" + sec, list, "No encontramos perfumes con esa búsqueda. Prueba con otro nombre o acorde.");
+    tools.querySelector(".count").textContent = list.length + (list.length === 1 ? " perfume" : " perfumes");
+  }
   tools.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.f === st.f));
 }
-Object.keys(SECS).forEach(sec => {
+["inspiraciones","originales"].forEach(sec => {
   catState[sec] = {q: "", f: ""};
-  const base = PRODUCTS.filter(SECS[sec]);
-  const chips = ['<button type="button" class="chip" data-f="" aria-pressed="true">Todos</button>']
-    .concat(FAMS.filter(f => base.some(p => famsOf(p).includes(f[0]))).map(f => '<button type="button" class="chip" data-f="' + f[0] + '" aria-pressed="false">' + f[0] + '</button>'))
-    .concat(['<span class="chip-sep" aria-hidden="true"></span>'])
-    .concat(CTX.filter(c => base.some(c[1])).map(c => '<button type="button" class="chip" data-f="' + c[0] + '" aria-pressed="false">' + c[0] + '</button>')).join("");
+  /* Filtros por género (Hombre y Mujer incluyen también los unisex) */
+  const chips = ["Todos","Hombre","Mujer","Unisex"].map(g => { const f = g === "Todos" ? "" : g; return '<button type="button" class="chip" data-f="' + f + '" aria-pressed="' + (f === "") + '">' + g + '</button>'; }).join("");
   const tools = document.createElement("div");
   tools.className = "tools"; tools.dataset.sec = sec;
-  tools.innerHTML = '<label class="srch">' + SEARCH_ICON + '<input type="search" id="buscar-' + sec + '" placeholder="Buscar por nombre o acorde" aria-label="Buscar perfume" autocomplete="off"></label><div class="chips" role="group" aria-label="Filtrar por acorde">' + chips + '</div><p class="count" aria-live="polite"></p>';
+  tools.innerHTML = '<label class="srch">' + SEARCH_ICON + '<input type="search" id="buscar-' + sec + '" placeholder="' + (sec === "originales" ? "Buscar por nombre o marca" : "Buscar por nombre o acorde") + '" aria-label="Buscar perfume" autocomplete="off"></label><div class="chips" role="group" aria-label="Filtrar por género">' + chips + '</div><p class="count" aria-live="polite"></p>';
   const g = $("#g-" + sec); g.parentNode.insertBefore(tools, g);
   tools.querySelector("input").addEventListener("input", e => { catState[sec].q = e.target.value; renderCatalog(sec); });
   const chipRow = tools.querySelector(".chips");
@@ -1164,9 +1323,9 @@ function renderCart(){
   let total = 0, n = 0;
   box.innerHTML = cart.length ? cart.map((it, i) => {
     const sub = it.price * it.qty; total += sub; n += it.qty;
-    const pr = PRODUCTS.find(x => x.id === it.id), im = it.img || (pr && pr.img);
-    const th = im ? '<img src="'+im+'" alt="'+it.name+'">' : '';
-    return '<div class="it"><div class="th">'+th+'</div><div class="bd"><p>'+it.name+'</p><p class="m">'+it.size+' ML</p><div class="qty" role="group" aria-label="Cantidad"><button type="button" data-cq="-1" data-i="'+i+'" aria-label="Disminuir cantidad"'+(it.qty<=1?' disabled':'')+'>&minus;</button><output>'+it.qty+'</output><button type="button" data-cq="1" data-i="'+i+'" aria-label="Aumentar cantidad">+</button></div><button type="button" data-rm="'+i+'">Quitar</button></div><p>'+money(sub)+'</p></div>';
+    const pr = findP(it.id), im = it.img || (pr && pr.img);
+    const th = im ? '<img src="'+im+'" alt="'+it.name+'" onerror="this.remove()">' : '';
+    return '<div class="it"><div class="th">'+th+'</div><div class="bd"><p>'+it.name+'</p><p class="m">'+kindTxt(it.id, it.size)+' · '+it.size+' ML'+(discOf(findP(it.id)) ? ' · -'+discOf(findP(it.id))+' %' : '')+'</p><div class="qty" role="group" aria-label="Cantidad"><button type="button" data-cq="-1" data-i="'+i+'" aria-label="Disminuir cantidad"'+(it.qty<=1?' disabled':'')+'>&minus;</button><output>'+it.qty+'</output><button type="button" data-cq="1" data-i="'+i+'" aria-label="Aumentar cantidad">+</button></div><button type="button" data-rm="'+i+'">Quitar</button></div><p>'+money(sub)+'</p></div>';
   }).join("") : '<p class="sub" style="padding-top:16px">Tu carrito está vacío. Agrega un perfume para empezar.</p>';
   $("#total").textContent = money(total);
   const sh = $("#ship"), left = FREE_SHIPPING - total, pct = Math.min(100, Math.round(total / FREE_SHIPPING * 100));
@@ -1187,9 +1346,9 @@ function toast(t){ const e = $("#toast"); e.textContent = t; e.classList.add("on
 document.addEventListener("click", e => {
   const add = e.target.closest(".add");
   if (add){
-    const el = add.closest(".card"), p = PRODUCTS.find(x => x.id == el.dataset.id), size = +sizeOf(el), q = qtyOf(el);
+    const el = add.closest(".card"), p = findP(el.dataset.id), size = +sizeOf(el), q = qtyOf(el);
     const found = cart.find(i => i.id === p.id && i.size === size);
-    if (found) found.qty = Math.min(99, found.qty + q); else cart.push({id:p.id, name:p.name, size:size, price:PRICES[size], qty:q, img:p.img});
+    if (found) found.qty = Math.min(99, found.qty + q); else cart.push({id:p.id, name:p.name, size:size, price:finalPrice(p, size), qty:q, img:p.img});
     save(); renderCart(); toast("Agregado al carrito");
   }
   const sz = e.target.closest(".sz");
@@ -1212,10 +1371,10 @@ document.addEventListener("click", e => {
   if (go){ const t = document.getElementById(go.dataset.go); if (t) t.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); }
 });
 $("#cartBtn").onclick = () => document.body.classList.add("open");
-/* Lupa: lleva a «Ver todos» y deja listo el buscador */
+/* Lupa: lleva a «Inspiraciones» y deja listo el buscador */
 $("#searchBtn").onclick = () => {
-  const focusSearch = () => { const i = $("#buscar-todos"); if (i) i.focus({preventScroll: true}); };
-  if (location.hash === "#todos"){ resetCatalog("todos"); window.scrollTo(0, 0); focusSearch(); } else { location.hash = "#todos"; setTimeout(focusSearch, 60); }
+  const focusSearch = () => { const i = $("#buscar-inspiraciones"); if (i) i.focus({preventScroll: true}); };
+  if (location.hash === "#inspiraciones"){ resetCatalog("inspiraciones"); window.scrollTo(0, 0); focusSearch(); } else { location.hash = "#inspiraciones"; setTimeout(focusSearch, 60); }
 };
 function setMenu(o){ document.body.classList.toggle("menu", o); $("#menuBtn").setAttribute("aria-expanded", o); }
 $("#menuBtn").onclick = e => { e.stopPropagation(); setMenu(!document.body.classList.contains("menu")); };
@@ -1232,11 +1391,14 @@ const ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
 const ICON_TEMP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/></svg>';
 const ICON_TRUCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg>';
+const ICON_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
 const WA_ICON = '<svg class="wi" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
 function showDetail(id){
-  const p = PRODUCTS.find(x => x.id == id);
+  const p = findP(id);
   if (!p) return false;
-  const opts = Object.keys(PRICES).map((s, i) => '<button type="button" class="sz" role="radio" aria-checked="'+(i===0)+'" data-size="'+s+'"><b>'+s+' ML</b><span>'+money(PRICES[s])+'</span></button>').join("");
+  const PR = pricesOf(p);
+  const firstOk = Object.keys(PR).find(s => !sizeOut(p, s)), OUT = !firstOk, D = discOf(p);
+  const opts = Object.keys(PR).map(s => { const off = sizeOut(p, s); return '<button type="button" class="sz'+(off ? ' off' : '')+'" role="radio" aria-checked="'+(s === firstOk)+'" data-size="'+s+'"'+(off ? ' disabled' : '')+'><small>'+sizeLbl(p, s)+'</small><b>'+s+' ML</b><span>'+(off ? 'Agotado' : priceHTML(p, s))+'</span></button>'; }).join("");
   const imgBig = p.img;
   const pic = imgBig ? '<img src="'+imgBig+'" alt="'+p.name+'" onerror="this.outerHTML=BOTTLE">' : BOTTLE;
   const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
@@ -1248,14 +1410,14 @@ function showDetail(id){
     const notes = m[2].replace(/\.\s*$/, "").split(/,\s*|\s+y\s+/).map(x => x.trim()).filter(Boolean).map(cap).join(" · ");
     return '<span class="nt"><b>'+lbl+'</b>'+notes+'</span>';
   }).join("");
-  $("#detail").innerHTML = '<article class="card detail" data-id="'+p.id+'"><div class="ph">'+pic+'</div><div class="info"><h2>'+p.name+'</h2><p class="g">'+p.gender+'</p><p class="price"></p><p class="facts"><span>Extracto de perfume al 40 %</span><span>Más de 10 horas de duración</span></p>'+(accordsOf(p).length ? '<div class="desc acordes"><b>Acordes olfativos</b><p class="occ">'+accordsOf(p).map(cap).join(" · ")+'</p></div>' : '')+(huele ? '<details class="notas"><summary>Ver notas olfativas</summary><p class="occ">'+huele+'</p></details>' : '')+'<div class="ctx"><span>'+(p.momento === "Noche" ? ICON_MOON : ICON_SUN)+(p.momento === "Día" ? "Día" : p.momento === "Noche" ? "Noche" : "Día y noche")+'</span><span>'+ICON_TEMP+(p.clima === "Cálido" ? "Clima cálido" : p.clima === "Fresco" ? "Clima fresco" : "Cualquier clima")+'</span></div><div><span class="lbl">Tamaño</span><div class="sizes" role="radiogroup" aria-label="Tamaño">'+opts+'</div></div><div><span class="lbl">Cantidad</span><div class="qty" role="group" aria-label="Cantidad"><button type="button" data-q="-1" aria-label="Disminuir cantidad">&minus;</button><output aria-live="polite">1</output><button type="button" data-q="1" aria-label="Aumentar cantidad">+</button></div></div><div class="btns"><a class="btn solid buy" href="#resumen">'+WA_ICON+'<span>Comprar por WhatsApp</span></a><button type="button" class="btn ghost add">Agregar al carrito</button></div><p class="trust">'+ICON_TRUCK+'<span>Envío gratis desde '+money(FREE_SHIPPING)+' · Envíos a todo Colombia</span></p></div></article>';
+  $("#detail").innerHTML = '<article class="card detail" data-id="'+p.id+'"><div class="ph">'+pic+'</div><div class="info"><p class="kind"><span class="badge">'+(p.orig ? 'Perfume original' : 'Perfume inspirado')+'</span>'+(OUT ? '<span class="badge off">Agotado</span>' : D ? '<span class="badge dsc">-'+D+' %</span>' : '')+'</p><h2>'+p.name+(p.orig ? '<span class="br"> – '+p.brand+'</span>' : '')+'</h2><p class="g">'+p.gender+'</p><p class="price"></p>'+(D && !OUT ? '<p class="save" hidden></p>' : '')+(p.orig ? '' : '<p class="facts"><span>Extracto de perfume al 40 %</span><span>Más de 10 horas de duración</span></p>')+'<div class="desc"><b>Descripción</b><p class="occ">'+(p.descripcion || (p.orig ? 'Perfume original '+p.name+' de '+p.brand+'.' : 'Una fragancia Esentis inspirada en '+p.name+', elaborada en extracto de perfume para una mayor fijación y duración en la piel.'))+'</p></div><div class="ctx"><span>'+(p.momento === "Noche" ? ICON_MOON : ICON_SUN)+(p.momento === "Día" ? "Día" : p.momento === "Noche" ? "Noche" : "Día y noche")+'</span><span>'+ICON_TEMP+(p.clima === "Cálido" ? "Clima cálido" : p.clima === "Fresco" ? "Clima fresco" : "Cualquier clima")+'</span></div><div><span class="lbl">Tamaño</span><div class="sizes'+(["", " one", " two"][Object.keys(PR).length] || "")+'" role="radiogroup" aria-label="Tamaño">'+opts+'</div></div>'+(OUT ? '<p class="note-insp">'+ICON_INFO+'<span>Este perfume está agotado por ahora. Escríbenos y te avisamos cuando vuelva.</span></p><div class="btns"><a class="btn ghost" href="'+askWa(p)+'" target="_blank" rel="noopener">'+WA_ICON+'<span>Consultar disponibilidad</span></a></div>' : '<div><span class="lbl">Cantidad</span><div class="qty" role="group" aria-label="Cantidad"><button type="button" data-q="-1" aria-label="Disminuir cantidad">&minus;</button><output aria-live="polite">1</output><button type="button" data-q="1" aria-label="Aumentar cantidad">+</button></div></div><div class="btns"><a class="btn solid buy" href="#resumen">'+WA_ICON+'<span>Comprar por WhatsApp</span></a><button type="button" class="btn ghost add">Agregar al carrito</button></div>')+'<p class="trust">'+ICON_TRUCK+'<span>Envío gratis desde '+money(FREE_SHIPPING)+' · Envíos a todo Colombia</span></p>'+(p.orig ? '' : '<p class="note-insp">'+ICON_INFO+'<span>Este perfume es una creación de Esentis inspirada en una fragancia reconocida. No es el producto original de la marca ni tiene relación con ella.</span></p>')+'</div></article>';
   refresh($("#detail .card"));
   const fp = famsOf(p), ap = accordsOf(p).map(norm);
-  const rel = PRODUCTS.filter(x => x.id !== p.id).map(x => {
+  const rel = (p.orig ? ORIGINALES : PRODUCTS).filter(x => x.id !== p.id).map(x => {
     const fx = famsOf(x), ax = accordsOf(x).map(norm);
     return {x: x, s: fx.filter(f => fp.includes(f)).length * 2 + ax.filter(t => ap.includes(t)).length + (x.gender === p.gender ? 0.5 : 0)};
   }).sort((m, n) => n.s - m.s || byName(m.x, n.x)).slice(0, 4).map(r => r.x);
-  if (rel.length) $("#detail").insertAdjacentHTML("beforeend", '<div class="sec-head"><div><p class="eyebrow">Con acordes similares</p><h2 class="t">También te puede gustar</h2></div></div><div class="grid rel">' + rel.map(card).join("") + '</div>');
+  if (rel.length) $("#detail").insertAdjacentHTML("beforeend", '<div class="sec-head"><div><p class="eyebrow">Más perfumes '+(p.orig ? 'originales' : 'inspirados')+'</p><h2 class="t">También te puede gustar</h2></div></div><div class="grid rel">' + rel.map(card).join("") + '</div>');
   return true;
 }
 
@@ -1270,9 +1432,9 @@ function renderSummary(){
   let sub = 0, lines = [];
   $("#sumItems").innerHTML = order.map((it, i) => {
     const t = it.price * it.qty; sub += t;
-    lines.push("• " + it.name + " · " + it.size + " ml · " + it.qty + " × " + money(it.price) + " = " + money(t));
-    const th = it.img ? '<img src="'+it.img+'" alt="'+it.name+'">' : '';
-    return '<div class="it"><div class="th-w"><div class="th">'+th+'</div><span class="qb" aria-label="Cantidad: '+it.qty+'">'+it.qty+'</span></div><div class="bd"><p>'+it.name+'</p><p class="m">'+it.size+' ML</p></div><span class="sub-t">'+money(t)+'</span></div>';
+    lines.push("• " + it.name + " (" + kindTxt(it.id, it.size).replace(/^./, c => c.toLowerCase()) + ") · " + it.size + " ml · " + it.qty + " × " + money(it.price) + (discOf(findP(it.id)) ? " (" + discOf(findP(it.id)) + " % de descuento)" : "") + " = " + money(t));
+    const th = it.img ? '<img src="'+it.img+'" alt="'+it.name+'" onerror="this.remove()">' : '';
+    return '<div class="it"><div class="th-w"><div class="th">'+th+'</div><span class="qb" aria-label="Cantidad: '+it.qty+'">'+it.qty+'</span></div><div class="bd"><p>'+it.name+'</p><p class="m">'+kindTxt(it.id, it.size)+' · '+it.size+' ML'+(discOf(findP(it.id)) ? ' · -'+discOf(findP(it.id))+' %' : '')+'</p></div><span class="sub-t">'+money(t)+'</span></div>';
   }).join("");
   const envioCost = sub >= FREE_SHIPPING ? 0 : SHIPPING_COST;
   const ship = delivery === "local" ? 0 : envioCost, fmt = n => n ? money(n) : "Gratis";
@@ -1307,9 +1469,9 @@ document.addEventListener("click", e => {
 document.addEventListener("click", e => {
   const buy = e.target.closest(".buy");
   if (buy){
-    const el = buy.closest(".card"), p = PRODUCTS.find(x => x.id == el.dataset.id), size = +sizeOf(el);
+    const el = buy.closest(".card"), p = findP(el.dataset.id), size = +sizeOf(el);
     setSrc("direct");
-    setOrder([{id:p.id, name:p.name, size:size, price:PRICES[size], qty:qtyOf(el), img:p.img}]);
+    setOrder([{id:p.id, name:p.name, size:size, price:finalPrice(p, size), qty:qtyOf(el), img:p.img}]);
   }
   if (e.target.closest("#checkout")){
     setSrc("cart");
@@ -1333,7 +1495,7 @@ document.addEventListener("click", e => {
 }, true);
 /* Al entrar de nuevo a una sección, se limpian su búsqueda y su filtro */
 function resetCatalog(sec){
-  if (!SECS[sec] || (!catState[sec].q && !catState[sec].f)) return;
+  if (!catState[sec] || (!catState[sec].q && !catState[sec].f)) return;
   catState[sec] = {q: "", f: ""};
   const i = document.getElementById("buscar-" + sec); if (i) i.value = "";
   renderCatalog(sec);
@@ -1341,7 +1503,7 @@ function resetCatalog(sec){
 function trackNav(){
   const h = location.hash || "#inicio";
   if (forwardNav){ forwardNav = false; resetCatalog(h.slice(1));
-    if (pendingFam && h === "#todos"){ catState.todos.f = pendingFam; renderCatalog("todos"); }
+    if (pendingFam && h === "#inspiraciones"){ catState.inspiraciones.f = pendingFam; renderCatalog("inspiraciones"); }
     pendingFam = ""; if (navStack[navStack.length-1] !== h) navStack.push(h); return false; }
   if (navStack.length && navStack[navStack.length-1] === h) return false;
   if (navStack.length > 1 && navStack[navStack.length-2] === h){ navStack.pop(); return true; }
@@ -1349,7 +1511,7 @@ function trackNav(){
 }
 /* Posición de desplazamiento de cada vista, para volver al mismo punto con «Volver» */
 const scrollPos = {};
-const TO_HOME = ["hombre","mujer","unisex","todos","contacto"];
+const TO_HOME = ["hombre","mujer","unisex","inspiraciones","originales","contacto"];
 document.addEventListener("click", e => {
   const back = e.target.closest(".back");
   if (!back) return;
@@ -1365,12 +1527,23 @@ document.addEventListener("click", e => {
 
 function route(back){
   let v = (location.hash || "#inicio").slice(1);
+  /* Enlaces antiguos (#todos) llevan a Inspiraciones */
+  if (v === "todos"){ history.replaceState(null, "", "#inspiraciones"); v = "inspiraciones"; }
+  if (v === "hombre" || v === "mujer" || v === "unisex"){
+    history.replaceState(null, "", "#inspiraciones");
+    catState.inspiraciones = {q: "", f: v.charAt(0).toUpperCase() + v.slice(1)};
+    const bi = $("#buscar-inspiraciones"); if (bi) bi.value = "";
+    renderCatalog("inspiraciones"); v = "inspiraciones";
+  }
   if (v.startsWith("producto-")) v = showDetail(v.slice(9)) ? "producto" : "inicio";
   if (v === "resumen"){ if (order.length){ delivery = "envio"; renderSummary(); } else { history.replaceState(null, "", "#inicio"); v = "inicio"; } }
-  const view = ["inicio","hombre","mujer","unisex","todos","contacto","producto","faq","privacidad","terminos","envio","reembolso","resumen"].includes(v) ? v : "inicio";
+  const view = ["inicio","hombre","mujer","unisex","inspiraciones","originales","contacto","producto","faq","privacidad","terminos","envio","reembolso","resumen"].includes(v) ? v : "inicio";
   document.querySelectorAll("[data-view]").forEach(s => s.hidden = s.dataset.view !== view);
-  if (SECS[view]) requestAnimationFrame(() => chipHint(view));
-  document.querySelectorAll("#links a").forEach(a => a.getAttribute("href") === "#" + view ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  if (CATS[view]) requestAnimationFrame(() => chipHint(view));
+  /* Hombre, Mujer, Unisex y las fichas de producto pertenecen a «Inspiraciones» en el menú */
+  const pv = view === "producto" && findP(location.hash.slice(10));
+  const navView = pv ? (pv.orig ? "originales" : "inspiraciones") : ["hombre","mujer","unisex"].includes(view) ? "inspiraciones" : view;
+  document.querySelectorAll("#links a").forEach(a => a.getAttribute("href") === "#" + navView ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   setMenu(false);
   const h = location.hash || "#inicio", y = back ? scrollPos[h] : 0;
   document.body.classList.toggle("returning", !!(back && y));
@@ -1390,6 +1563,7 @@ $("#sTt").href = TIKTOK; $("#fWa").href = wa("Hola, tengo una duda sobre un perf
 $("#faqWa").href = wa("Hola, tengo una pregunta sobre sus perfumes.");
 $("#adviceWa").href = wa("Hola, quiero que me ayuden a elegir un perfume.");
 $("#hTt").href = TIKTOK;
+$("#oWa").href = wa("Hola, quiero consultar los perfumes originales que tienen disponibles.");
 document.addEventListener("click", e => { if (e.target.closest(".home-link") && (location.hash === "#inicio" || !location.hash)) window.scrollTo(0, 0); });
 /* ===== Después de «Finalizar compra»: preguntar si se vacía el carrito ===== */
 let leftPage = false;
@@ -1409,6 +1583,25 @@ $("#sentYes").onclick = () => {
 $("#sentNo").onclick = closeAsk;
 
 trackNav(); renderCart(); route(); askClear();
+if (cartLostOut) setTimeout(() => toast("Quitamos de tu carrito perfumes que se agotaron"), 600);
+fillCfg();
+
+/* Trae la versión más reciente de la hoja; si cambió, actualiza la página */
+function loadSheet(){
+  if (!SHEET_URLS.length || !window.fetch) return;
+  Promise.all(SHEET_URLS.map(u => fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache: "no-store"}).then(r => { if (!r.ok) throw 0; return r.text(); })))
+    .then(texts => {
+      if (sheetCache && JSON.stringify(sheetCache) === JSON.stringify(texts)) return;
+      if (!applyCatalog(texts)) return;
+      sheetCache = texts; try { localStorage.setItem("esentis-catalog", JSON.stringify(texts)); } catch (e) {}
+      Object.keys(CATS).forEach(renderCatalog); updateCounts(); fillCfg();
+      const lost = syncCart(); save(); renderCart();
+      if (lost) toast("Quitamos de tu carrito perfumes que se agotaron");
+      if ((location.hash || "").startsWith("#producto-")){ const y = scrollY; route(); window.scrollTo(0, y); }
+    })
+    .catch(() => {});
+}
+loadSheet();
 </script>
 </body>
 </html>
