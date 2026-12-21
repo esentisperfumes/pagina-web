@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Esentis Perfumes</title>
 <meta name="claude:search" content="Tienda en línea de una perfumería con catálogo de perfumes inspirados y una sección de perfumes originales. Se puede buscar y filtrar por aroma, ver la ficha de cada perfume, armar un carrito y enviar el pedido por WhatsApp. Diseño en marfil, negro y dorado champaña, estilo catálogo de e-commerce.">
-<meta name="description" content="Perfumes originales de las grandes marcas e inspiraciones en extracto de perfume. Envíos a todo Colombia.">
+<meta name="description" content="Explora nuestra colección de perfumes 100 % originales y perfumes inspirados. Envíos a todo Colombia.">
 <meta name="theme-color" content="#121110">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="Esentis Perfumes">
 <meta property="og:url" content="https://www.esentisperfumes.com/">
 <meta property="og:title" content="Esentis Perfumes">
-<meta property="og:description" content="Perfumes originales de las grandes marcas e inspiraciones en extracto de perfume. Envíos a todo Colombia.">
-<meta property="og:image" content="https://www.esentisperfumes.com/imagenes/vista-previa.jpg">
+<meta property="og:description" content="Explora nuestra colección de perfumes 100 % originales y perfumes inspirados. Envíos a todo Colombia.">
+<meta property="og:image" content="https://www.esentisperfumes.com/imagenes/vista-previa.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Perfume Esentis Extrait de Parfum junto al logo de Esentis Perfumes">
+<meta property="og:image:alt" content="Frasco Esentis Extrait de Parfum junto a perfumes originales, con el texto Descubre tu próxima fragancia">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="48x48" href="imagenes/favicon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="imagenes/favicon-512.png">
@@ -1234,14 +1234,14 @@ addEventListener("resize", () => document.querySelectorAll(".chips").forEach(chi
 const norm = t => (t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’']/g, "");
 const byName = (a, b) => a.name.localeCompare(b.name, "es", {sensitivity: "base", numeric: true});
 const FAMS = [
-  ["Dulce", /dulce|caramelo|amielado|lactonico|coco|gourmand/],
+  ["Dulce", /dulce|caramelo|amielado|lactonico|coco|gourmand|chocolate|cacao|cafe|almendrad|nueces/],
   ["Avainillado", /avainillado/],
-  ["Afrutado", /afrutad|frutal|tropical/],
+  ["Afrutado", /afrutad|frutal|tropical|acerezad|vino|champan|champagne/],
   ["Cítrico", /citric/],
-  ["Fresco", /fresco|marino|ozonico|verde|mineral|acuatico/],
-  ["Floral", /floral|rosas|nardo/],
-  ["Especiado", /especiado|canela/],
-  ["Amaderado", /amaderado|oud|cuero|ahumado/]
+  ["Fresco", /fresco|marino|ozonico|verde|mineral|acuatico|aromatic|lavanda|almizcl|metalic/],
+  ["Floral", /floral|rosas|nardo|violeta|atalcad/],
+  ["Especiado", /especiado|canela|ambar|balsamic/],
+  ["Amaderado", /amaderado|oud|cuero|ahumado|pachuli|tabaco|animalic/]
 ];
 const famsOf = p => FAMS.filter(f => f[1].test(norm(p.desc))).map(f => f[0]);
 const CTX = [
