@@ -986,6 +986,9 @@ const SHEET_URLS = [
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vQOxzZbK6C8kQCnJKRGWpLx94L5cvgdY4H-z0mhNuqHM_mOd0CqSoBwnYKdwi-qeD43h4tWa17X3Wtm/pub?gid=852383822&single=true&output=csv",
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vQOxzZbK6C8kQCnJKRGWpLx94L5cvgdY4H-z0mhNuqHM_mOd0CqSoBwnYKdwi-qeD43h4tWa17X3Wtm/pub?gid=1143838283&single=true&output=csv"
 ];
+/* Pestaña «Familias» publicada como CSV (acorde → familia). Vacío = se usan las reglas de abajo. */
+const FAMILIAS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQOxzZbK6C8kQCnJKRGWpLx94L5cvgdY4H-z0mhNuqHM_mOd0CqSoBwnYKdwi-qeD43h4tWa17X3Wtm/pub?gid=1939791402&single=true&output=csv";
+var FAM_MAP = null;                   // se llena con la pestaña Familias
 const WA_NUMBER = "573237578645";            // WhatsApp con indicativo de país, sin + ni espacios
 const TIKTOK = "https://www.tiktok.com/@esentisperfumes?_r=1&_t=ZS-9Ag2znhwWAf";
 const LOCATION = "Cartago, Valle del Cauca, Colombia";
@@ -1134,6 +1137,7 @@ const num = v => +(String(v || "").replace(/[^\d]/g, "")) || 0;
 const cap1 = t => t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : t;
 function rowToProduct(o, i){
   const name = o.nombre; if (!name) return null;
+  if (["no", "false", "0", "oculto"].includes(key(o.visible))) return null;   // oculto en el panel
   const orig = key(o.tipo).startsWith("orig");
   const p = {id: num(o.id) || 9000 + i, name: name, gender: cap1(o.genero) || "Unisex", img: o.foto ? (/^https?:|\//.test(o.foto) ? o.foto : "imagenes/" + o.foto) : "",
     desc: o.acordes ? o.acordes.replace(/\.\s*$/, "") + "." : "", descripcion: o.descripcion || "",
@@ -1151,9 +1155,12 @@ function rowToProduct(o, i){
   return p;
 }
 function applyCatalog(texts){
-  let prods = null, conf = null;
+  let prods = null, conf = null, fams = null;
   texts.forEach(t => { const tb = tableOf(t); if (!tb.length) return; const ks = Object.keys(tb[0]);
-    if (ks.includes("clave") && ks.includes("valor")) conf = tb; else if (ks.includes("nombre")) prods = tb; });
+    if (ks.includes("clave") && ks.includes("valor")) conf = tb;
+    else if (ks.includes("acorde") && ks.includes("familia")) fams = tb;
+    else if (ks.includes("nombre")) prods = tb; });
+  if (fams){ const m = {}; fams.forEach(o => { const a = key(o.acorde), f = String(o.familia || "").trim(); if (a && f) (m[a] = m[a] || []).push(f); }); FAM_MAP = m; }
   if (!prods) return false;
   const list = prods.map(rowToProduct).filter(Boolean);
   if (!list.length) return false;
@@ -1243,7 +1250,16 @@ const FAMS = [
   ["Especiado", /especiado|canela|ambar|balsamic/],
   ["Amaderado", /amaderado|oud|cuero|ahumado|pachuli|tabaco|animalic/]
 ];
-const famsOf = p => FAMS.filter(f => f[1].test(norm(p.desc))).map(f => f[0]);
+/* Familias de un perfume: primero la tabla «Familias» de la hoja; si un acorde no está ahí, se usan estas reglas */
+const famsOf = p => {
+  const set = new Set();
+  accordsOf(p).forEach(a => {
+    const k = key(a);
+    if (FAM_MAP && FAM_MAP[k]) FAM_MAP[k].forEach(f => set.add(key(f)));
+    else FAMS.forEach(f => { if (f[1].test(norm(a))) set.add(key(f[0])); });
+  });
+  return FAMS.map(f => f[0]).filter(n => set.has(key(n)));
+};
 const CTX = [
   ["Día", p => p.momento !== "Noche"],
   ["Noche", p => p.momento !== "Día"],
@@ -1594,7 +1610,7 @@ fillCfg();
 /* Trae la versión más reciente de la hoja; si cambió, actualiza la página */
 function loadSheet(){
   if (!SHEET_URLS.length || !window.fetch) return;
-  Promise.all(SHEET_URLS.map(u => fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache: "no-store"}).then(r => { if (!r.ok) throw 0; return r.text(); })))
+  Promise.all(SHEET_URLS.concat(FAMILIAS_URL ? [FAMILIAS_URL] : []).map(u => fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache: "no-store"}).then(r => { if (!r.ok) throw 0; return r.text(); })))
     .then(texts => {
       if (sheetCache && JSON.stringify(sheetCache) === JSON.stringify(texts)) return;
       if (!applyCatalog(texts)) return;
