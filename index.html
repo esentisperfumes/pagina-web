@@ -426,6 +426,58 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 .sum .note{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.6}
 .sum #finish{width:100%}
 
+/* ---------- Formulario del pedido ---------- */
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;position:relative}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld.full{grid-column:1/-1}
+.fld>span{font-family:var(--f-display);font-size:11px;font-weight:600;letter-spacing:.14em;line-height:1.4;text-transform:uppercase;color:var(--fg)}
+.fld>span small{font-family:var(--f-text);font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+.fld input,.fld textarea{width:100%;height:48px;padding:0 14px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--fg);font:inherit;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.fld textarea{height:auto;min-height:72px;padding:12px 14px;resize:vertical;line-height:1.5}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--fg);box-shadow:0 0 0 4px var(--accent-soft)}
+.fld input[readonly]{background:var(--tile);color:var(--muted)}
+.fld.bad input{border-color:#a33a2c}
+.fe{display:block;font-style:normal;color:#a33a2c;font-size:13px;line-height:1.4}
+.fe:empty{display:none}
+#pErr,#aErr{margin-top:8px}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.popts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.popt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 16px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);color:var(--fg);font:inherit;text-align:left;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.popt:hover{border-color:var(--fg)}
+.popt b{font-family:var(--f-display);font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.popt small{color:var(--muted);font-size:13px}
+.popt[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.popt[aria-checked="true"] small{color:var(--ink-text)}
+.popts.bad .popt{border-color:#a33a2c}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;font-size:14px;line-height:1.5;cursor:pointer}
+.consent input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--ink)}
+.consent a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.ferr{margin:0 0 14px;padding:12px 14px;border-radius:var(--r-sm);background:#f7e4e0;color:#a33a2c;font-size:14px;line-height:1.5}
+.ferr a{color:inherit;font-weight:600}
+#placeOrder{width:100%}
+#placeOrder[disabled]{opacity:.6;cursor:wait}
+.alt{margin:14px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.alt a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;cursor:pointer}
+/* ---------- Pedido recibido ---------- */
+.okbox{max-width:600px;margin:40px auto 0;text-align:center}
+.okbox .ok-ic{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink)}
+.okbox h2{margin:18px 0 8px;font-family:var(--f-serif);font-size:clamp(32px,4vw,42px);font-weight:500;line-height:1.1}
+.okbox .lead2{margin:0 auto 26px;max-width:46ch;color:var(--muted);line-height:1.6}
+.okbox .lead2 b{color:var(--fg)}
+.paycard{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.paycard h3{margin:0 0 12px;font-family:var(--f-display);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-ink)}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.prow:first-of-type{border-top:0}
+.prow span{color:var(--muted);font-size:14px}
+.prow>span:first-child{min-width:0}
+.prow b{font-family:var(--f-display);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.prow .cp{flex:none;margin-left:8px;padding:5px 10px;border:1px solid var(--line-2);border-radius:999px;background:none;font:inherit;font-size:12px;cursor:pointer;color:var(--fg)}
+.prow .cp:hover{border-color:var(--fg)}
+.prow .v{display:flex;align-items:center}
+.okbox .resv{margin:18px 0 0;padding:12px 14px;border-radius:var(--r-sm);background:var(--accent-soft);color:var(--fg);font-size:14px;line-height:1.55;text-align:left}
+.okbox .okbtns{display:grid;gap:10px;margin-top:22px}
+.okbox .small{margin:16px 0 0;font-size:13px;color:var(--muted)}
+
 /* ---------- Páginas legales ---------- */
 .legal{max-width:66ch;color:var(--fg)}
 .legal .meta{margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
@@ -572,6 +624,11 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
   .fam b{font-size:22px}
   .facts-b div{grid-template-columns:76px 1fr}
   .facts-b dt{font-size:34px}
+  .fgrid{grid-template-columns:1fr}
+  .paycard{padding:16px}
+  .prow b{font-size:15px}
+  .prow .cp{padding:5px 8px}
+  .popts{grid-template-columns:1fr}
   .detail .facts{flex-direction:column;gap:0}
   .detail .facts span+span::before{content:none}
   .cols{grid-template-columns:1fr}
@@ -626,7 +683,7 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 <ol>
 <li><span>01</span><b>Elige tu fragancia</b><p>Explora nuestras inspiraciones o los perfumes originales, y descubre cómo huele cada uno.</p></li>
 <li><span>02</span><b>Arma tu pedido</b><p>Selecciona tamaño y cantidad, y agrégalo al carrito o compra directamente.</p></li>
-<li><span>03</span><b>Confirma por WhatsApp</b><p>Te confirmamos disponibilidad, costo de envío y medio de pago antes de cerrar la compra.</p></li>
+<li><span>03</span><b>Finaliza y paga</b><p>Completa tus datos, recibe los datos para transferir por Nequi, Bancolombia o Bre-B y envíanos el comprobante.</p></li>
 </ol>
 </div>
 
@@ -647,15 +704,15 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 <details><summary>¿Los perfumes Esentis son originales?</summary><p>Manejamos dos líneas, cada una en su propia sección. Los <a href="#originales">perfumes originales</a> son productos de las marcas que los fabrican. Los <a href="#inspiraciones">perfumes inspirados</a> son fragancias propias de Esentis inspiradas en grandes referentes de la perfumería: no son productos originales de esas marcas ni tienen relación con ellas.</p></details>
 <details><summary>¿Qué concentración tienen y cuánto duran?</summary><p>Nuestras inspiraciones son extracto de perfume, con una concentración del 40 %, y duran más de 10 horas, aunque puede variar según el tipo de piel y las notas de cada fragancia. Los perfumes originales tienen la concentración y la duración propias de cada marca y referencia.</p></details>
 <details><summary>¿Qué tamaños y precios manejan?</summary><p>Las inspiraciones vienen en tres presentaciones: 30 ml por <span data-cfg="p30">$21.000</span>, 50 ml por <span data-cfg="p50">$28.000</span> y 100 ml por <span data-cfg="p100">$42.000</span>. Los perfumes originales tienen un precio según la referencia y el tamaño; puedes consultarlo en su sección o por WhatsApp.</p></details>
-<details><summary>¿Cómo hago un pedido?</summary><p>Elige tu perfume, el tamaño y la cantidad, y agrégalo al carrito o pulsa «Comprar por WhatsApp». Se abrirá un chat con tu pedido. Allí confirmamos la disponibilidad, el costo de envío y el medio de pago antes de cerrar la compra.</p></details>
+<details><summary>¿Cómo hago un pedido?</summary><p>Elige tu perfume, el tamaño y la cantidad, y agrégalo al carrito o pulsa «Comprar». En el resumen del pedido completa tus datos de entrega, elige el medio de pago y pulsa «Finalizar compra». Recibirás tu número de pedido y los datos para transferir; tu pedido queda reservado 24 horas. Luego te escribimos por WhatsApp para confirmar la disponibilidad y el envío.</p></details>
 <details><summary>¿Hacen envíos? ¿Cuánto cuestan y cuánto tardan?</summary><p>Enviamos a todo Colombia. El envío cuesta <span data-cfg="ship">$18.000</span> y es gratis en compras desde <span data-cfg="free">$150.000</span>. En Cartago puedes recibir tu pedido a domicilio o recogerlo sin costo. Preparamos los pedidos en 1 a 3 días hábiles; el tiempo de entrega depende de tu ciudad y te lo confirmamos antes de la compra.</p></details>
-<details><summary>¿Qué medios de pago aceptan?</summary><p>Te indicamos los medios de pago disponibles por WhatsApp al confirmar tu pedido. La página no procesa pagos ni pide datos de tarjetas. Antes de pagar, verifica que los datos te lleguen desde nuestro WhatsApp oficial.</p></details>
+<details><summary>¿Qué medios de pago aceptan?</summary><p>Aceptamos transferencias por Nequi, Bancolombia y llave Bre-B. Al finalizar tu compra verás los datos de la cuenta, que también te enviamos por correo. La página no procesa pagos ni pide datos de tarjetas. Verifica siempre que los datos de pago te lleguen de nuestros canales oficiales.</p></details>
 <details><summary>¿Puedo devolver o cambiar mi perfume?</summary><p>Si recibes un producto dañado, incompleto o diferente al que pediste, escríbenos y lo solucionamos según la garantía legal. También puedes ejercer el derecho de retracto dentro de los 5 días hábiles siguientes a la entrega, cuando aplique. Encuentra los detalles en nuestra <a href="#reembolso">Política de reembolsos</a>.</p></details>
 <details><summary>¿Cómo conservo mejor mi perfume?</summary><p>Guárdalo en un lugar fresco, lejos del sol directo y de fuentes de calor, y mantén el frasco bien cerrado. Así conserva su aroma por más tiempo.</p></details>
 <p class="faq-more">¿Tienes otra pregunta? <a id="faqWa" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
 </div></section>
 <section class="pg" data-view="privacidad" hidden><button class="back" type="button"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button><h2 class="t">Política de privacidad y tratamiento de datos personales</h2><div class="legal">
-<p class="meta"><strong>Esentis Perfumes</strong><br>Última actualización: 11 de diciembre de 2026</p>
+<p class="meta"><strong>Esentis Perfumes</strong><br>Última actualización: 22 de diciembre de 2026</p>
 
 <h3>1. Responsable del tratamiento</h3>
 <p>Esentis Perfumes es una marca dedicada a la comercialización de perfumes originales y de perfumes inspirados en fragancias reconocidas.</p>
@@ -667,14 +724,21 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 <li><strong>WhatsApp comercial:</strong> <a href="https://wa.me/573237578645" target="_blank" rel="noopener">+57 323 757 8645</a></li>
 </ul>
 <p>El responsable del tratamiento de los datos personales se compromete a proteger la información de sus clientes y usuarios conforme a la Ley 1581 de 2012 y las demás normas colombianas aplicables.</p>
+<p>Al marcar la casilla de aceptación en el formulario de pedido, el usuario autoriza de manera previa, expresa e informada el tratamiento de sus datos personales para las finalidades descritas en esta política.</p>
 
 <h3>2. Funcionamiento del sitio web</h3>
 <p>El sitio web de Esentis Perfumes funciona como un catálogo digital para consultar nuestros productos.</p>
-<p>Actualmente, el sitio no dispone de formularios de registro o contacto, cuentas de usuario ni sistemas de pago integrados. Los botones de compra y contacto redirigen al usuario a WhatsApp, donde puede realizar consultas y gestionar sus pedidos.</p>
+<p>El sitio no dispone de cuentas de usuario ni procesa pagos. Para hacer un pedido, el usuario completa un formulario con sus datos de contacto y entrega, y luego realiza el pago por transferencia a las cuentas que se le indican. Los botones de contacto redirigen a WhatsApp, donde también puede hacer consultas.</p>
 
 <h3>3. Información recopilada</h3>
-<p>A través del catálogo, Esentis no solicita directamente información personal mediante formularios.</p>
-<p>Sin embargo, cuando un usuario contacta a Esentis por WhatsApp y decide realizar una consulta o compra, podemos tratar los datos que voluntariamente proporcione, tales como:</p>
+<p>Cuando un usuario hace un pedido a través del formulario del sitio, Esentis recibe los siguientes datos, que el usuario entrega de forma voluntaria y previa autorización:</p>
+<ul>
+<li>Nombre completo, número de celular y correo electrónico.</li>
+<li>Ciudad, dirección de entrega y notas sobre el pedido.</li>
+<li>Productos, cantidades, valor del pedido, método de entrega y medio de pago elegido.</li>
+</ul>
+<p>Para facilitar pedidos futuros, el navegador del usuario puede guardar sus datos de contacto en su propio dispositivo. Esa información no se envía a Esentis hasta que el usuario hace un nuevo pedido, y puede borrarla limpiando los datos del sitio en su navegador.</p>
+<p>Asimismo, cuando un usuario contacta a Esentis por WhatsApp, podemos tratar los datos que voluntariamente proporcione, tales como:</p>
 <ul>
 <li>Nombre y número de teléfono.</li>
 <li>Productos de interés y detalles del pedido.</li>
@@ -682,13 +746,13 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 <li>Información relacionada con la atención al cliente y la gestión de la compra.</li>
 </ul>
 <p>Asimismo, el proveedor de alojamiento web y la infraestructura tecnológica utilizada para publicar el sitio podrían tratar información técnica de navegación, como direcciones IP, registros de solicitudes y datos relacionados con la seguridad y el funcionamiento del servicio.</p>
-<p>Esentis no utiliza actualmente formularios propios, herramientas de analítica ni píxeles publicitarios en el sitio web.</p>
+<p>Esentis no utiliza herramientas de analítica ni píxeles publicitarios en el sitio web.</p>
 
 <h3>4. Finalidad del tratamiento</h3>
 <p>Los datos personales que Esentis reciba directamente se utilizarán para:</p>
 <ol>
 <li>Responder consultas sobre nuestros productos.</li>
-<li>Gestionar cotizaciones, pedidos y compras.</li>
+<li>Gestionar cotizaciones, pedidos y compras, y enviar la confirmación del pedido por correo electrónico.</li>
 <li>Coordinar envíos y entregas.</li>
 <li>Brindar atención al cliente y gestionar reclamaciones.</li>
 <li>Cumplir obligaciones legales relacionadas con la actividad comercial.</li>
@@ -697,6 +761,7 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 <p>No utilizaremos los datos obtenidos durante una compra para enviar publicidad no solicitada. Si en el futuro implementamos comunicaciones promocionales, solicitaremos las autorizaciones que sean necesarias.</p>
 
 <h3>5. Uso de WhatsApp y servicios de terceros</h3>
+<p>Para registrar y gestionar los pedidos, Esentis utiliza servicios de Google (Google Sheets, Gmail y Google Apps Script), donde se almacenan los datos del pedido y desde donde se envían los correos de confirmación. Además, Esentis recibe avisos internos de cada pedido a través de Telegram. Estos proveedores tratan la información conforme a sus propias políticas de privacidad: <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">Google</a> y <a href="https://telegram.org/privacy" target="_blank" rel="noopener">Telegram</a>.</p>
 <p>Al pulsar un botón de contacto o compra, el usuario será redirigido a WhatsApp, un servicio operado por un tercero.</p>
 <p>A partir de ese momento, el uso de la plataforma y el tratamiento de información por parte de su operador estarán sujetos a sus propias condiciones y políticas de privacidad.</p>
 <p>Esentis podrá utilizar los datos que el usuario comparta voluntariamente en la conversación para atender sus solicitudes y gestionar su relación comercial.</p>
@@ -705,7 +770,7 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 <h3>6. Alojamiento en GitHub Pages</h3>
 <p>El sitio web está alojado mediante GitHub Pages, un servicio de publicación de sitios web estáticos.</p>
 <p>El funcionamiento del servicio puede implicar el tratamiento de información técnica por parte de GitHub y de la infraestructura que utiliza para proporcionar, mantener y proteger el servicio.</p>
-<p>Esentis no utiliza el catálogo para crear perfiles de navegación ni recopila deliberadamente información personal mediante formularios.</p>
+<p>Esentis no utiliza el catálogo para crear perfiles de navegación. Los datos del formulario de pedido no se almacenan en GitHub, sino en los servicios de Google indicados en la sección 5.</p>
 <p>Para conocer las prácticas de privacidad del proveedor, puedes consultar la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Declaración de privacidad de GitHub</a>.</p>
 
 <h3>7. Compartición de información</h3>
@@ -737,7 +802,7 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 <p>La información gestionada directamente por proveedores externos, como WhatsApp o GitHub, también estará sujeta a las prácticas y medidas de esos proveedores.</p>
 
 <h3>11. Cookies y tecnologías de seguimiento</h3>
-<p>El catálogo no incorpora actualmente herramientas propias de analítica, publicidad ni seguimiento del comportamiento de los usuarios.</p>
+<p>El catálogo no incorpora herramientas propias de analítica, publicidad ni seguimiento del comportamiento de los usuarios. El sitio usa el almacenamiento local del navegador solo para funciones del propio sitio, como conservar el carrito de compras y, si el usuario hace un pedido, sus datos de contacto para el siguiente pedido.</p>
 <p>No obstante, el navegador, el proveedor de alojamiento u otros servicios tecnológicos podrían utilizar mecanismos técnicos necesarios para prestar y proteger sus servicios.</p>
 <p>Si Esentis incorpora en el futuro cookies de analítica, publicidad u otras tecnologías de seguimiento, esta política será actualizada y se implementarán los mecanismos de información y autorización que resulten aplicables.</p>
 
@@ -751,7 +816,7 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 <p class="sign"><strong>Esentis Perfumes</strong><br><a href="https://www.esentisperfumes.com" target="_blank" rel="noopener">https://www.esentisperfumes.com</a><br>Correo de contacto: <a href="mailto:esentisperfumeria@gmail.com">esentisperfumeria@gmail.com</a><br>WhatsApp: <a href="https://wa.me/573237578645" target="_blank" rel="noopener">+57 323 757 8645</a></p>
 </div></section>
 <section class="pg" data-view="terminos" hidden><button class="back" type="button"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button><h2 class="t">Términos y condiciones del servicio</h2><div class="legal">
-<p class="meta"><strong>Esentis Perfumes</strong><br>Última actualización: 11 de diciembre de 2026</p>
+<p class="meta"><strong>Esentis Perfumes</strong><br>Última actualización: 22 de diciembre de 2026</p>
 <h3>1. Información general</h3>
 <p>Bienvenido a Esentis Perfumes. Estos términos y condiciones regulan el acceso y uso de nuestro sitio web, <a href="https://www.esentisperfumes.com" target="_blank" rel="noopener">https://www.esentisperfumes.com</a>, y establecen las condiciones generales aplicables a la consulta de nuestro catálogo y a las compras gestionadas a través de nuestros canales comerciales.</p>
 <p>Para efectos de estos términos:</p>
@@ -760,8 +825,8 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 <p>Estos términos no limitan los derechos irrenunciables reconocidos a los consumidores por la legislación colombiana.</p>
 <h3>2. Descripción del servicio</h3>
 <p>Esentis Perfumes ofrece un catálogo digital en el que los usuarios pueden consultar las fragancias disponibles, sus presentaciones, características y precios.</p>
-<p>El sitio web funciona como una vitrina digital. No dispone de un sistema propio de registro de usuarios ni procesa pagos directamente.</p>
-<p>Para realizar una compra, el cliente puede comunicarse con Esentis a través de WhatsApp, donde se confirmarán la disponibilidad del producto, el precio, los medios de pago, los costos de envío y las condiciones de entrega.</p>
+<p>El sitio web funciona como una vitrina digital con un formulario de pedido. No dispone de un sistema de registro de usuarios ni procesa pagos directamente.</p>
+<p>Para realizar una compra, el cliente completa el formulario de pedido del sitio o se comunica con Esentis por WhatsApp. En ambos casos, Esentis confirma la disponibilidad del producto, el precio, el costo de envío y las condiciones de entrega.</p>
 <h3>3. Productos y características</h3>
 <p>Esentis comercializa dos líneas de productos, en diferentes presentaciones y tamaños:</p>
 <ul><li><strong>Perfumes originales:</strong> productos de las marcas que los fabrican.</li><li><strong>Perfumes inspirados:</strong> fragancias propias de Esentis inspiradas en perfumes reconocidos.</li></ul>
@@ -780,11 +845,11 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 <p>Cualquier modificación de precios o promociones se aplicará de acuerdo con las condiciones y la vigencia informadas al cliente, respetando los derechos que le correspondan respecto de ofertas ya aceptadas.</p>
 <h3>5. Proceso de compra</h3>
 <p>El proceso general de compra funciona de la siguiente manera:</p>
-<ol><li>El cliente consulta los productos disponibles en el catálogo.</li><li>Selecciona el perfume y la presentación de su interés.</li><li>Pulsa el botón de WhatsApp para comunicarse con Esentis.</li><li>Esentis confirma la disponibilidad, el precio, el costo de envío, el medio de pago y el tiempo estimado de entrega.</li><li>El cliente revisa los detalles y confirma expresamente su pedido.</li><li>Se coordinan el pago y la entrega de acuerdo con las condiciones informadas.</li></ol>
-<p>La apertura de WhatsApp no constituye por sí sola una compra confirmada. La confirmación del pedido se realizará mediante la comunicación entre el cliente y Esentis.</p>
+<ol><li>El cliente consulta los productos disponibles en el catálogo.</li><li>Selecciona el perfume, la presentación y la cantidad.</li><li>En el resumen del pedido, completa sus datos de contacto y entrega, elige el medio de pago y acepta la política de tratamiento de datos.</li><li>Al pulsar «Finalizar compra», recibe un número de pedido, el valor total y los datos para realizar la transferencia. El pedido queda reservado durante 24 horas.</li><li>El cliente realiza la transferencia y envía el comprobante por WhatsApp.</li><li>Esentis confirma la disponibilidad, el pago y el envío, y coordina la entrega.</li></ol>
+<p>El registro del pedido en el sitio no constituye por sí solo una compra confirmada. La compra se confirma cuando Esentis verifica la disponibilidad y el pago. Si el pago no se recibe dentro de las 24 horas siguientes, el pedido podrá cancelarse sin costo para el cliente.</p>
 <p>Antes de finalizar la operación, el cliente podrá verificar los productos seleccionados, sus cantidades, el precio total y los gastos adicionales aplicables.</p>
 <h3>6. Medios de pago</h3>
-<p>Los medios de pago disponibles se informarán directamente al cliente durante la gestión del pedido por WhatsApp.</p>
+<p>Esentis recibe pagos por transferencia a través de Nequi, Bancolombia y llave Bre-B. Los datos de la cuenta se muestran al finalizar el pedido y se envían al correo del cliente.</p>
 <p>El sitio web no solicita ni procesa directamente datos de tarjetas bancarias ni almacena información de pago mediante una pasarela propia.</p>
 <p>El cliente deberá verificar los datos y las instrucciones de pago comunicados por los canales oficiales de Esentis antes de efectuar cualquier transferencia o pago.</p>
 <h3>7. Envíos y entregas</h3>
@@ -927,9 +992,31 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 <ul><li>WhatsApp: <a href="https://wa.me/573237578645" target="_blank" rel="noopener">+57 323 757 8645</a></li><li>Correo electrónico: <a href="mailto:esentisperfumeria@gmail.com">esentisperfumeria@gmail.com</a></li><li>Sitio web: <a href="https://www.esentisperfumes.com" target="_blank" rel="noopener">https://www.esentisperfumes.com</a>.</li></ul>
 <p>Esta política no limita los derechos irrenunciables de los consumidores ni sustituye las garantías y demás obligaciones que establezca la legislación colombiana.</p></div></section>
 
-<section class="pg" data-view="resumen" hidden><button class="back" type="button"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button><h2 class="t">Resumen del pedido</h2><div class="sum"><div id="sumItems"></div><span class="lbl">Método de entrega (selecciona uno)</span><div class="dopts" role="radiogroup" aria-label="Método de entrega"><button type="button" class="dopt" role="radio" aria-checked="true" data-d="envio"><span><b>Envío</b><small>A todo Colombia</small></span><span class="pr" id="shipPr"></span></button><button type="button" class="dopt" role="radio" aria-checked="false" data-d="local"><span><b>Domicilio o retiro</b><small>Solo aplica para Cartago</small></span><span class="pr">Gratis</span></button></div>
+<section class="pg" data-view="resumen" hidden><button class="back" type="button"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button><h2 class="t">Resumen del pedido</h2><div class="sum"><div id="sumItems"></div><span class="lbl">Método de entrega (selecciona uno)</span><div class="dopts" role="radiogroup" aria-label="Método de entrega"><button type="button" class="dopt" role="radio" aria-checked="true" data-d="envio"><span><b>Envío</b><small>A todo Colombia</small></span><span class="pr" id="shipPr"></span></button><button type="button" class="dopt" role="radio" aria-checked="false" data-d="local"><span><b>Domicilio o retiro</b><small>Solo para Cartago</small></span><span class="pr">Gratis</span></button></div>
+<form id="orderForm" novalidate autocomplete="on">
+<span class="lbl">Tus datos</span>
+<div class="fgrid">
+<label class="fld full"><span>Nombre completo</span><input id="fNombre" name="name" autocomplete="name" maxlength="80" required><em class="fe"></em></label>
+<label class="fld"><span>Celular (WhatsApp)</span><input id="fCel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="3001234567" required><em class="fe"></em></label>
+<label class="fld"><span>Correo</span><input id="fCorreo" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tucorreo@ejemplo.com" required><em class="fe"></em></label>
+<label class="fld"><span>Ciudad</span><input id="fCiudad" name="city" autocomplete="address-level2" maxlength="60" required><em class="fe"></em></label>
+<label class="fld"><span>Dirección</span><input id="fDir" name="address" autocomplete="street-address" maxlength="160" placeholder="Calle, número, barrio, apto" required><em class="fe"></em></label>
+<label class="fld full"><span>Notas <small>(opcional)</small></span><textarea id="fNotas" name="notes" maxlength="400" rows="2" placeholder="Ej.: es un regalo, entregar después de las 5 p. m."></textarea></label>
+<label class="hp" aria-hidden="true">Empresa<input id="fEmpresa" name="empresa" tabindex="-1" autocomplete="off"></label>
+</div>
+<span class="lbl">Medio de pago</span>
+<div class="popts" id="popts" role="radiogroup" aria-label="Medio de pago"></div>
+<em class="fe" id="pErr"></em>
 <div class="rows"><div class="row"><span>Subtotal</span><span id="sumSub">$0</span></div><div class="row"><span>Envío</span><span id="sumShip">$0</span></div></div>
-<div class="tot"><span>Total</span><span id="sumTotal">$0</span></div><p class="note">Al finalizar la compra se abrirá WhatsApp con tu pedido. Allí confirmaremos disponibilidad, costo de envío y medio de pago antes de cerrar la compra.</p><a id="finish" class="btn solid" target="_blank" rel="noopener"><svg class="wi" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.870 9.870 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 01-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/></svg><span>Finalizar compra</span></a></div></section>
+<div class="tot"><span>Total</span><span id="sumTotal">$0</span></div>
+<label class="consent"><input type="checkbox" id="fAcepta"><span>Acepto la <a href="#privacidad">política de tratamiento de datos personales</a> para gestionar mi pedido.</span></label>
+<em class="fe" id="aErr"></em>
+<p class="note">Al finalizar recibirás los datos para hacer la transferencia. Tu pedido queda reservado <span data-cfg="horas">24 horas</span> mientras confirmamos tu pago.</p>
+<p class="ferr" id="ferr" role="alert" hidden></p>
+<button type="submit" id="placeOrder" class="btn solid">Finalizar compra</button>
+<p class="alt">¿Prefieres hacer tu pedido por WhatsApp? <a id="finish" target="_blank" rel="noopener">Escríbenos aquí</a></p>
+</form></div></section>
+<section class="pg" data-view="confirmacion" hidden><div id="okBox" class="okbox"></div></section>
 <section data-view="producto" hidden><button class="back" type="button" id="back"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button><div id="detail"></div></section>
 
 <section data-view="contacto" hidden>
@@ -948,7 +1035,7 @@ body.open #cart{transform:none;visibility:visible;transition:transform .4s var(-
 <div class="perks">
 <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg><p><b>Envíos a todo Colombia</b><span>Recibe tu pedido donde estés</span></p></div>
 <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p><b>Garantía Esentis</b><span>Compra con tranquilidad</span></p></div>
-<div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M7 15h4"/></svg><p><b>Compra fácil</b><span>Todos los medios de pago</span></p></div>
+<div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M7 15h4"/></svg><p><b>Compra fácil</b><span>Nequi, Bancolombia y Bre-B</span></p></div>
 </div>
 <div class="cols">
 <div><div class="flogo"><a href="#inicio" class="home-link" aria-label="Esentis Perfumes, ir al inicio"><span class="wordmark"><b>ESENTIS</b><small>PERFUMES</small></span></a></div><p>Encuentra el aroma perfecto para cada ocasión.</p>
@@ -986,6 +1073,15 @@ const SHEET_URLS = [
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vQOxzZbK6C8kQCnJKRGWpLx94L5cvgdY4H-z0mhNuqHM_mOd0CqSoBwnYKdwi-qeD43h4tWa17X3Wtm/pub?gid=852383822&single=true&output=csv",
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vQOxzZbK6C8kQCnJKRGWpLx94L5cvgdY4H-z0mhNuqHM_mOd0CqSoBwnYKdwi-qeD43h4tWa17X3Wtm/pub?gid=1143838283&single=true&output=csv"
 ];
+/* Receptor de pedidos (Apps Script «Esentis Pedidos»). Vacío = el pedido se envía por WhatsApp como antes. */
+const PEDIDOS_URL = "https://script.google.com/macros/s/AKfycbxKzjiWIGdoYTVe3uAgiBDvVeh-lmpsP7MtUcCPP1M1M-lXYeI0Rs17eBRjvjcpdw1Xhg/exec";
+const HORAS_RESERVA = 24;
+/* Medios de pago que el cliente puede elegir (los datos se muestran después de hacer el pedido) */
+const PAGOS = {
+  nequi:       {nombre: "Nequi",       tipo: "Número Nequi",      dato: "3206324624",  titular: "Juan Giraldo"},
+  bancolombia: {nombre: "Bancolombia", tipo: "Cuenta de ahorros", dato: "72857901569", titular: "María Botero"},
+  breb:        {nombre: "Llave Bre-B", tipo: "Llave",             dato: "3206324624",  titular: "Juan Giraldo"}
+};
 /* Pestaña «Familias» publicada como CSV (acorde → familia). Vacío = se usan las reglas de abajo. */
 const FAMILIAS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQOxzZbK6C8kQCnJKRGWpLx94L5cvgdY4H-z0mhNuqHM_mOd0CqSoBwnYKdwi-qeD43h4tWa17X3Wtm/pub?gid=1939791402&single=true&output=csv";
 var FAM_MAP = null;                   // se llena con la pestaña Familias
@@ -1465,6 +1561,7 @@ function renderSummary(){
   $("#sumShip").textContent = fmt(ship);
   const total = sub + ship;
   $("#sumTotal").textContent = money(total);
+  fillForm(); syncCity(); paintPago();
   /* Mensaje de WhatsApp: *texto* se ve en negrita en WhatsApp */
   const shipTxt = delivery === "local" ? "Gratis" : envioCost ? money(envioCost) : "Gratis (compra desde " + money(FREE_SHIPPING) + ")";
   const how = delivery === "local" ? "Domicilio o retiro en Cartago" : "Envío nacional";
@@ -1486,6 +1583,105 @@ function renderSummary(){
 document.addEventListener("click", e => {
   const d = e.target.closest(".dopt");
   if (d){ delivery = d.dataset.d; renderSummary(); }
+});
+
+/* ===== Formulario del pedido ===== */
+let pagoSel = "";
+const F = id => document.getElementById(id);
+$("#popts").innerHTML = Object.keys(PAGOS).map(k => '<button type="button" class="popt" role="radio" aria-checked="false" data-p="'+k+'"><b>'+PAGOS[k].nombre+'</b><small>Transferencia</small></button>').join("");
+$("#popts").addEventListener("click", e => { const b = e.target.closest(".popt"); if (!b) return; pagoSel = b.dataset.p; paintPago(); $("#popts").classList.remove("bad"); $("#pErr").textContent = ""; });
+function paintPago(){ document.querySelectorAll(".popt").forEach(b => b.setAttribute("aria-checked", b.dataset.p === pagoSel)); }
+let cityTyped = "";
+function syncCity(){
+  const c = F("fCiudad");
+  if (delivery === "local"){ if (!c.readOnly) cityTyped = c.value; c.value = "Cartago"; c.readOnly = true; }
+  else if (c.readOnly){ c.readOnly = false; c.value = cityTyped; }
+  fieldOk(c);
+}
+/* Datos del último pedido en este dispositivo, para no escribirlos otra vez */
+let filled = false;
+function fillForm(){
+  if (filled) return; filled = true;
+  let d = null; try { d = JSON.parse(localStorage.getItem("esentis-cliente") || "null"); } catch (e) {}
+  if (!d) return;
+  F("fNombre").value = d.nombre || ""; F("fCel").value = d.celular || ""; F("fCorreo").value = d.correo || "";
+  F("fCiudad").value = d.ciudad || ""; cityTyped = d.ciudad || ""; F("fDir").value = d.direccion || "";
+}
+const celOf = v => { let n = String(v || "").replace(/\D/g, ""); if (n.length === 12 && n.startsWith("57")) n = n.slice(2); return n; };
+const RULES = {
+  fNombre: v => v.trim().length >= 3 ? "" : "Escribe tu nombre completo.",
+  fCel: v => /^3\d{9}$/.test(celOf(v)) ? "" : "Escribe un celular de 10 dígitos, por ejemplo 3001234567.",
+  fCorreo: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Escribe un correo válido.",
+  fCiudad: v => v.trim().length >= 2 ? "" : "Escribe tu ciudad.",
+  fDir: v => v.trim().length >= 5 ? "" : "Escribe la dirección de entrega."
+};
+function fieldOk(el, show){
+  const msg = RULES[el.id] ? RULES[el.id](el.value) : "";
+  const box = el.closest(".fld"), fe = box.querySelector(".fe");
+  if (show || box.classList.contains("bad")){ box.classList.toggle("bad", !!msg); fe.textContent = msg; }
+  return !msg;
+}
+Object.keys(RULES).forEach(id => { F(id).addEventListener("blur", () => { if (F(id).value) fieldOk(F(id), true); }); F(id).addEventListener("input", () => fieldOk(F(id))); });
+F("fAcepta").addEventListener("change", () => { if (F("fAcepta").checked) $("#aErr").textContent = ""; });
+function validateOrder(){
+  let first = null;
+  Object.keys(RULES).forEach(id => { if (!fieldOk(F(id), true) && !first) first = F(id); });
+  if (!pagoSel){ $("#popts").classList.add("bad"); $("#pErr").textContent = "Elige cómo vas a pagar."; if (!first) first = $("#popts"); }
+  if (!F("fAcepta").checked){ $("#aErr").textContent = "Debes aceptar la política de tratamiento de datos para continuar."; if (!first) first = F("fAcepta"); }
+  return first;
+}
+function showErr(msg){
+  const el = $("#ferr");
+  el.innerHTML = msg + ' Si prefieres, <a href="'+$("#finish").href+'" target="_blank" rel="noopener">haz tu pedido por WhatsApp</a>.';
+  el.hidden = false; el.scrollIntoView({block: "center", behavior: "smooth"});
+}
+$("#orderForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("#ferr").hidden = true;
+  const bad = validateOrder();
+  if (bad){ bad.scrollIntoView({block: "center", behavior: "smooth"}); if (bad.focus) bad.focus({preventScroll: true}); return; }
+  if (!PEDIDOS_URL){ window.open($("#finish").href, "_blank", "noopener"); return; }
+  const cliente = {nombre: F("fNombre").value.trim(), celular: celOf(F("fCel").value), correo: F("fCorreo").value.trim(), ciudad: F("fCiudad").value.trim(), direccion: F("fDir").value.trim(), notas: F("fNotas").value.trim()};
+  const payload = {items: order.map(i => ({id: i.id, size: i.size, qty: i.qty})), entrega: delivery, pago: pagoSel, cliente: cliente, acepta: true, hp: F("fEmpresa").value};
+  const btn = $("#placeOrder"); btn.disabled = true; btn.textContent = "Enviando pedido…";
+  try {
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 30000);
+    const res = await fetch(PEDIDOS_URL, {method: "POST", body: JSON.stringify(payload), signal: ctl.signal});
+    clearTimeout(to);
+    const r = await res.json();
+    if (!r.ok) throw new Error(r.error || "No pudimos registrar tu pedido.");
+    const ok = {numero: r.numero, total: r.total, pago: r.pago || PAGOS[pagoSel], horas: r.horas || HORAS_RESERVA, correo: cliente.correo, nombre: cliente.nombre.split(" ")[0]};
+    try { sessionStorage.setItem("esentis-ok", JSON.stringify(ok)); localStorage.setItem("esentis-cliente", JSON.stringify({nombre: cliente.nombre, celular: cliente.celular, correo: cliente.correo, ciudad: delivery === "local" ? cityTyped : cliente.ciudad, direccion: cliente.direccion})); } catch (err) {}
+    if (orderSrc === "cart"){ cart = []; save(); renderCart(); }
+    setOrder([]); setSent(false); F("fNotas").value = ""; F("fAcepta").checked = false; pagoSel = ""; paintPago();
+    location.hash = "#confirmacion";
+  } catch (err) {
+    showErr(err && err.name === "AbortError" ? "El envío está tardando demasiado. Revisa tu conexión e intenta de nuevo." : (err && err.message && !/fetch|network|json/i.test(err.message) ? err.message : "No pudimos enviar tu pedido. Revisa tu conexión e intenta de nuevo."));
+  } finally { btn.disabled = false; btn.textContent = "Finalizar compra"; }
+});
+
+/* ===== Pedido recibido ===== */
+function renderConfirm(){
+  let d = null; try { d = JSON.parse(sessionStorage.getItem("esentis-ok") || "null"); } catch (e) {}
+  if (!d) return false;
+  const pg = d.pago || {}, esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const row = (l, v, copy) => '<div class="prow"><span>'+l+'</span><span class="v"><b>'+esc(v)+'</b>'+(copy ? '<button type="button" class="cp" data-copy="'+esc(copy)+'">Copiar</button>' : '')+'</span></div>';
+  $("#okBox").innerHTML = '<span class="ok-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'
+    + '<h2>¡Pedido recibido'+(d.nombre ? ', '+esc(d.nombre) : '')+'!</h2>'
+    + '<p class="lead2">Tu número de pedido es <b>#'+esc(d.numero)+'</b>. Te enviamos el resumen a <b>'+esc(d.correo)+'</b> y te escribiremos por WhatsApp para confirmar la disponibilidad y el envío.</p>'
+    + '<div class="paycard"><h3>Datos para tu pago</h3>'
+    + row("Medio", pg.nombre) + row(pg.tipo || "Cuenta", pg.dato, pg.dato) + row("Titular", pg.titular) + row("Valor a pagar", money(d.total), String(d.total)) + row("Referencia", "Pedido #"+d.numero)
+    + '</div>'
+    + '<p class="resv">Tu pedido queda reservado por <b>'+(d.horas || HORAS_RESERVA)+' horas</b>. Cuando hagas la transferencia, envíanos el comprobante por WhatsApp.</p>'
+    + '<div class="okbtns"><a class="btn solid" target="_blank" rel="noopener" href="'+wa("Hola, envío el comprobante de pago de mi pedido #"+d.numero+" por "+money(d.total)+".")+'">'+WA_ICON+'<span>Enviar comprobante por WhatsApp</span></a><a class="btn ghost" href="#inicio">Volver a la tienda</a></div>'
+    + '<p class="small">Verifica siempre que los datos de pago te lleguen de nuestros canales oficiales.</p>';
+  return true;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".cp"); if (!b) return;
+  const done = () => { b.textContent = "Copiado"; setTimeout(() => b.textContent = "Copiar", 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.dataset.copy).then(done, () => toast("No se pudo copiar"));
+  else toast("No se pudo copiar");
 });
 document.addEventListener("click", e => {
   const buy = e.target.closest(".buy");
@@ -1557,8 +1753,9 @@ function route(back){
     renderCatalog("inspiraciones"); v = "inspiraciones";
   }
   if (v.startsWith("producto-")) v = showDetail(v.slice(9)) ? "producto" : "inicio";
+  if (v === "confirmacion" && !renderConfirm()){ history.replaceState(null, "", "#inicio"); v = "inicio"; }
   if (v === "resumen"){ if (order.length){ delivery = "envio"; renderSummary(); } else { history.replaceState(null, "", "#inicio"); v = "inicio"; } }
-  const view = ["inicio","hombre","mujer","unisex","inspiraciones","originales","contacto","producto","faq","privacidad","terminos","envio","reembolso","resumen"].includes(v) ? v : "inicio";
+  const view = ["inicio","hombre","mujer","unisex","inspiraciones","originales","contacto","producto","faq","privacidad","terminos","envio","reembolso","resumen","confirmacion"].includes(v) ? v : "inicio";
   document.querySelectorAll("[data-view]").forEach(s => s.hidden = s.dataset.view !== view);
   if (CATS[view]) requestAnimationFrame(() => chipHint(view));
   /* Hombre, Mujer, Unisex y las fichas de producto pertenecen a «Inspiraciones» en el menú */
